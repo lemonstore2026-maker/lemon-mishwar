@@ -253,6 +253,71 @@
       /* ---------- تثبيت التطبيق (PWA) ---------- */
       .install-box { text-align: center; }
       .install-hint { color: var(--muted); font-weight: 700; margin: 0; }
+
+      /* ---------- الخريطة: أزرار التحديد ورابط جوجل ---------- */
+      .map-row { display: flex; gap: 8px; align-items: stretch; }
+      .map-row input { flex: 1 1 auto; min-width: 0; }
+      .btn-map {
+        flex: none; background: var(--lemon-500); color: var(--neutral-900);
+        border: 1px solid var(--neutral-900); border-radius: 12px;
+        padding: 8px 12px; font-weight: 700; font-size: .92rem; min-height: 3rem;
+        white-space: nowrap;
+      }
+      .btn-map:active { background: var(--lemon-600); }
+      .btn-map:focus-visible { outline: 3px solid var(--neutral-900); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        .btn-map:focus-visible { outline-color: var(--lemon-500); }
+      }
+      .map-link { font-size: .88rem; margin-top: 6px; font-weight: 700; }
+      .map-link a { color: var(--ink); }
+      @media (max-width: 480px) {
+        .map-row { flex-wrap: wrap; }
+        .map-row input { flex: 1 1 100%; }
+        .btn-map { width: 100%; }
+      }
+
+      /* ---------- نافذة الخريطة ---------- */
+      .map-modal {
+        position: fixed; inset: 0; z-index: 1000;
+        background: rgba(32, 33, 36, .55);
+        display: flex; align-items: center; justify-content: center;
+        padding: 12px;
+      }
+      .map-modal-card {
+        background: var(--bg); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        width: min(680px, 100%); max-height: 94vh; overflow-y: auto;
+        padding: 16px;
+      }
+      .map-modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .map-modal-head h3 { margin: 0; font-size: 1.15rem; font-weight: 700; flex: 1; }
+      .map-close {
+        flex: none; background: var(--neutral-900); color: var(--lemon-500);
+        border: 1px solid var(--neutral-900); border-radius: 12px;
+        width: 44px; min-height: 2.75rem; font-size: 1.05rem; font-weight: 700;
+      }
+      #mapContainer {
+        height: 380px; width: 100%;
+        border: 1px solid var(--field-line); border-radius: 12px;
+        background: var(--neutral-50);
+      }
+      @media (max-width: 480px) { #mapContainer { height: 320px; } }
+      .map-msg { min-height: 1.6em; font-size: .92rem; font-weight: 700; color: var(--muted); margin: 8px 0 0; }
+      .map-msg.err-msg { color: var(--danger); }
+      .map-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .map-actions .btn { flex: 1 1 auto; }
+      /* دبوس ليمون: أصفر بحد فحمي ونقطة فحمية */
+      .lemon-pin { background: transparent; border: none; }
+      .lemon-pin-inner {
+        width: 30px; height: 30px; border-radius: 50% 50% 50% 0;
+        background: var(--lemon-500); border: 2px solid var(--neutral-900);
+        transform: rotate(-45deg);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .lemon-pin-inner::after {
+        content: ""; width: 10px; height: 10px; border-radius: 50%;
+        background: var(--neutral-900);
+      }
     </style>
   </head>
   <body>
@@ -364,12 +429,20 @@
           <form id="rideForm" novalidate>
             <div class="field">
               <label class="lbl" for="rFrom">من (نقطة الانطلاق)</label>
-              <input type="text" id="rFrom" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
+              <div class="map-row">
+                <input type="text" id="rFrom" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
+                <button type="button" class="btn-map" data-map-target="rFrom" data-map-title="حدد نقطة الانطلاق على الخريطة">📍 حدد من الخريطة</button>
+              </div>
+              <div class="map-link hidden" id="linkRFrom"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
               <div class="err" id="errFrom">من فضلك اكتب نقطة الانطلاق.</div>
             </div>
             <div class="field">
               <label class="lbl" for="rTo">إلى (الوجهة)</label>
-              <input type="text" id="rTo" placeholder="مثال: ههيا — محطة القطر" autocomplete="off" />
+              <div class="map-row">
+                <input type="text" id="rTo" placeholder="مثال: ههيا — محطة القطر" autocomplete="off" />
+                <button type="button" class="btn-map" data-map-target="rTo" data-map-title="حدد الوجهة على الخريطة">📍 حدد من الخريطة</button>
+              </div>
+              <div class="map-link hidden" id="linkRTo"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
               <div class="err" id="errTo">من فضلك اكتب الوجهة.</div>
             </div>
             <div class="field">
@@ -473,6 +546,15 @@
                 <option value="ههيا">ههيا</option>
                 <option value="" disabled>الزقازيق — قريبًا</option>
               </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="dLoc">مكان تواجدك / منطقتك (اختياري)</label>
+              <div class="map-row">
+                <input type="text" id="dLoc" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
+                <button type="button" class="btn-map" data-map-target="dLoc" data-map-title="حدد مكان تواجدك على الخريطة">📍 حدد من الخريطة</button>
+              </div>
+              <div class="map-link hidden" id="linkDLoc"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
+              <div class="hint">حدد مكانك على الخريطة عشان المشاوير القريبة منك توصلك أسرع.</div>
             </div>
             <div class="field">
               <span class="lbl" id="lblLic">حالة الرخصة</span>
@@ -582,6 +664,23 @@
         <svg class="flogo" viewBox="0 0 512 512" role="img" aria-label="شعار ليمون"><use href="#markApp"/></svg>
         <div>ليمون مشوار — صبيح وههيا · الأجرة بالاتفاق مع السائق</div>
       </footer>
+    </div>
+
+    <!-- ============ نافذة الخريطة ============ -->
+    <div class="map-modal hidden" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+      <div class="map-modal-card">
+        <div class="map-modal-head">
+          <h3 id="mapModalTitle">حدد الموقع على الخريطة</h3>
+          <button type="button" class="map-close" id="mapCloseBtn" aria-label="إغلاق الخريطة">✕</button>
+        </div>
+        <div id="mapContainer" dir="ltr"></div>
+        <p class="map-msg" id="mapMsg">اسحب الدبوس أو دوس على أي نقطة في الخريطة عشان تنقله ليها.</p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-dark" id="mapLocateBtn">📍 مكاني الحالي</button>
+          <button type="button" class="btn btn-lemon" id="mapConfirmBtn">تأكيد الموقع</button>
+          <button type="button" class="btn btn-outline" id="mapCancelBtn">إلغاء</button>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -703,6 +802,8 @@
         var ride = {
           from: from, to: to, name: name, phone: phone,
           pass: pass, when: whenText, notes: notes,
+          fromCoords: locationCoords.rFrom ? { lat: locationCoords.rFrom.lat, lng: locationCoords.rFrom.lng } : null,
+          toCoords: locationCoords.rTo ? { lat: locationCoords.rTo.lat, lng: locationCoords.rTo.lng } : null,
           createdAt: new Date()
         };
         sessionRides.push(ride);
@@ -714,15 +815,19 @@
           ["الوقت", ride.when]
         ];
         if (ride.notes) rows.push(["ملاحظات", ride.notes]);
+        if (ride.fromCoords) rows.push(["رابط نقطة الانطلاق", "https://maps.google.com/?q=" + ride.fromCoords.lat + "," + ride.fromCoords.lng]);
+        if (ride.toCoords) rows.push(["رابط الوجهة", "https://maps.google.com/?q=" + ride.toCoords.lat + "," + ride.toCoords.lng]);
         $("rideSummary").innerHTML = rows.map(function (r) {
           return "<dt>" + r[0] + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
         }).join("");
 
-        // نص الطلب الجاهز للصق
+        // نص الطلب الجاهز للصق — سطر رابط خرائط لكل نقطة اتحددت من الخريطة
         var txt = "مشوار توكتوك — من: " + ride.from + " إلى: " + ride.to +
           " — الاسم: " + ride.name + " — التليفون: " + ride.phone +
           " — الركاب: " + ride.pass + " — الوقت: " + ride.when;
         if (ride.notes) txt += " — ملاحظات: " + ride.notes;
+        if (ride.fromCoords) txt += "\n📍 نقطة الانطلاق على الخريطة: https://maps.google.com/?q=" + ride.fromCoords.lat + "," + ride.fromCoords.lng;
+        if (ride.toCoords) txt += "\n📍 الوجهة على الخريطة: https://maps.google.com/?q=" + ride.toCoords.lat + "," + ride.toCoords.lng;
         $("ridePasteText").textContent = txt;
         $("copiedMsg").classList.remove("show");
 
@@ -814,7 +919,10 @@
 
         var driver = {
           name: name, phone: phone, area: area, lic: lic,
-          avail: availText, notes: notes, createdAt: new Date()
+          avail: availText, notes: notes,
+          loc: $("dLoc").value.trim(),
+          locCoords: locationCoords.dLoc ? { lat: locationCoords.dLoc.lat, lng: locationCoords.dLoc.lng } : null,
+          createdAt: new Date()
         };
         sessionDrivers.push(driver);
 
@@ -822,6 +930,8 @@
           ["الاسم", driver.name], ["التليفون", driver.phone], ["المنطقة", driver.area],
           ["حالة الرخصة", driver.lic], ["التوفر", driver.avail]
         ];
+        if (driver.loc) rows.push(["مكان التواجد", driver.loc]);
+        if (driver.locCoords) rows.push(["رابط مكان التواجد", "https://maps.google.com/?q=" + driver.locCoords.lat + "," + driver.locCoords.lng]);
         if (driver.notes) rows.push(["ملاحظات", driver.notes]);
         $("driverSummary").innerHTML = rows.map(function (r) {
           return "<dt>" + r[0] + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
@@ -833,6 +943,8 @@
           "المنطقة: " + driver.area + "\n" +
           "حالة الرخصة: " + driver.lic + "\n" +
           "التوفر: " + driver.avail +
+          (driver.loc ? "\nمكان التواجد: " + driver.loc : "") +
+          (driver.locCoords ? "\n📍 مكان التواجد على الخريطة: https://maps.google.com/?q=" + driver.locCoords.lat + "," + driver.locCoords.lng : "") +
           (driver.notes ? "\nملاحظات: " + driver.notes : "") +
           "\nمن فضلكم ضيفوني لمجموعة سائقي ليمون مشوار.";
         $("driverWaBtn").href = "https://wa.me/" + PLATFORM_WHATSAPP + "?text=" + encodeURIComponent(msg);
@@ -859,6 +971,7 @@
         $("adminDrivers").innerHTML = sessionDrivers.length ? sessionDrivers.slice().reverse().map(function (d) {
           return '<div class="tbl-item"><b>' + escapeHtml(d.name) + "</b> · " + escapeHtml(d.area) + "<br>" +
             escapeHtml(d.phone) + " · الرخصة: " + escapeHtml(d.lic) + " · التوفر: " + escapeHtml(d.avail) +
+            (d.loc ? " · مكان التواجد: " + escapeHtml(d.loc) : "") +
             " · " + fmtTime(d.createdAt) + "</div>";
         }).join("") : '<div class="empty">لا توجد تسجيلات سائقين في الجلسة دي.</div>';
       }
@@ -886,6 +999,174 @@
       $("adminLogout").addEventListener("click", function () {
         adminUnlocked = false;
         renderAdminGate();
+      });
+
+      /* ---------- الخريطة التفاعلية (Leaflet + OpenStreetMap) ---------- */
+      // المركز الافتراضي: ههيا/صبيح — الشرقية (30.6703, 31.5895)
+      var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 };
+      var MAP_DEFAULT_ZOOM = 13;
+      // الإحداثيات المحفوظة لكل حقل — في ذاكرة الجلسة فقط
+      var locationCoords = { rFrom: null, rTo: null, dLoc: null };
+      var LINK_BOX = { rFrom: "linkRFrom", rTo: "linkRTo", dLoc: "linkDLoc" };
+      var leafletState = "idle"; // idle | loading | ready | failed
+      var leafletWaiters = [];
+      var mapObj = null, mapMarker = null, mapTarget = null;
+
+      function fmtCoord(n) { return Math.round(n * 100000) / 100000; }
+      function googleMapsUrl(lat, lng) { return "https://maps.google.com/?q=" + lat + "," + lng; }
+
+      function updateMapLink(target) {
+        var box = $(LINK_BOX[target]);
+        if (!box) return;
+        var c = locationCoords[target];
+        if (c) {
+          box.querySelector("a").href = googleMapsUrl(c.lat, c.lng);
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      }
+
+      // تحميل Leaflet كسولًا — CSS + JS من CDN عند أول فتح للخريطة فقط
+      function ensureLeaflet(done) {
+        if (leafletState === "ready") { done(true); return; }
+        if (leafletState === "failed") { done(false); return; }
+        leafletWaiters.push(done);
+        if (leafletState === "loading") return;
+        leafletState = "loading";
+        var css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(css);
+        var js = document.createElement("script");
+        js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        js.onload = function () {
+          leafletState = "ready";
+          var w = leafletWaiters; leafletWaiters = [];
+          w.forEach(function (f) { f(true); });
+        };
+        js.onerror = function () {
+          leafletState = "failed";
+          var w = leafletWaiters; leafletWaiters = [];
+          w.forEach(function (f) { f(false); });
+        };
+        document.head.appendChild(js);
+      }
+
+      function setMapMsg(text, isErr) {
+        var m = $("mapMsg");
+        m.textContent = text;
+        m.classList.toggle("err-msg", !!isErr);
+      }
+
+      function lemonPinIcon() {
+        return L.divIcon({
+          className: "lemon-pin",
+          html: '<div class="lemon-pin-inner"></div>',
+          iconSize: [30, 30],
+          iconAnchor: [15, 28]
+        });
+      }
+
+      function openMap(target, title) {
+        mapTarget = target;
+        $("mapModalTitle").textContent = title || "حدد الموقع على الخريطة";
+        setMapMsg("جارٍ تحميل الخريطة…", false);
+        $("mapModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        ensureLeaflet(function (ok) {
+          if (!ok || typeof L === "undefined") {
+            setMapMsg("تعذّر تحميل الخريطة — تحقق من اتصال الإنترنت وحاول تاني، أو اكتب العنوان يدويًا.", true);
+            return;
+          }
+          var start = locationCoords[target] || MAP_DEFAULT;
+          if (!mapObj) {
+            mapObj = L.map("mapContainer").setView([start.lat, start.lng], MAP_DEFAULT_ZOOM);
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              maxZoom: 19,
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(mapObj);
+            mapMarker = L.marker([start.lat, start.lng], { draggable: true, icon: lemonPinIcon() }).addTo(mapObj);
+            mapObj.on("click", function (e) { mapMarker.setLatLng(e.latlng); });
+          } else {
+            mapObj.setView([start.lat, start.lng], MAP_DEFAULT_ZOOM);
+            mapMarker.setLatLng([start.lat, start.lng]);
+          }
+          setMapMsg("اسحب الدبوس أو دوس على أي نقطة في الخريطة عشان تنقله ليها.", false);
+          setTimeout(function () { if (mapObj) mapObj.invalidateSize(); }, 60);
+        });
+      }
+
+      function closeMap() {
+        $("mapModal").classList.add("hidden");
+        document.body.style.overflow = "";
+        mapTarget = null;
+      }
+
+      document.querySelectorAll("[data-map-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openMap(btn.getAttribute("data-map-target"), btn.getAttribute("data-map-title"));
+        });
+      });
+      $("mapCloseBtn").addEventListener("click", closeMap);
+      $("mapCancelBtn").addEventListener("click", closeMap);
+      $("mapModal").addEventListener("click", function (e) {
+        if (e.target === $("mapModal")) closeMap();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("mapModal").classList.contains("hidden")) closeMap();
+      });
+
+      $("mapLocateBtn").addEventListener("click", function () {
+        if (!mapObj || !mapMarker) return;
+        if (!("geolocation" in navigator)) {
+          setMapMsg("المتصفح لا يدعم تحديد الموقع — الخريطة على المركز الافتراضي (ههيا/صبيح).", true);
+          return;
+        }
+        setMapMsg("جارٍ تحديد موقعك…", false);
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var ll = [pos.coords.latitude, pos.coords.longitude];
+          mapObj.setView(ll, 16);
+          mapMarker.setLatLng(ll);
+          setMapMsg("تم تحديد موقعك الحالي — عدّل الدبوس لو حابب، وبعدين دوس «تأكيد الموقع».", false);
+        }, function () {
+          setMapMsg("تعذّر الوصول لموقعك (تم رفض الإذن أو غير متاح) — الخريطة فضلت على المركز الافتراضي (ههيا/صبيح).", true);
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      });
+
+      $("mapConfirmBtn").addEventListener("click", function () {
+        if (!mapTarget) { closeMap(); return; }
+        var target = mapTarget;
+        var latlng = (mapMarker && mapObj) ? mapMarker.getLatLng() : MAP_DEFAULT;
+        var lat = fmtCoord(latlng.lat), lng = fmtCoord(latlng.lng);
+        locationCoords[target] = { lat: lat, lng: lng };
+        updateMapLink(target);
+        closeMap();
+        var input = $(target);
+        var fallback = "موقع على الخريطة (" + lat + ", " + lng + ")";
+        input.value = fallback;
+        // جلب العنوان بالعربية من Nominatim — ولو فشل يفضل النص الاحتياطي بالإحداثيات
+        try {
+          fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&accept-language=ar", {
+            headers: { "Accept": "application/json" }
+          }).then(function (res) {
+            if (!res.ok) throw new Error("reverse geocode failed");
+            return res.json();
+          }).then(function (data) {
+            // لا نكتب فوق تعديل يدوي عمله المستخدم بعد التأكيد
+            if (data && data.display_name && input.value === fallback) input.value = data.display_name;
+          }).catch(function () { /* يبقى النص الاحتياطي بالإحداثيات */ });
+        } catch (e) { /* يبقى النص الاحتياطي بالإحداثيات */ }
+      });
+
+      // أي تعديل يدوي على الحقل يلغي الإحداثيات المحفوظة ورابطها
+      ["rFrom", "rTo", "dLoc"].forEach(function (id) {
+        $(id).addEventListener("input", function () {
+          if (locationCoords[id] && !this.dataset.fromMap) {
+            locationCoords[id] = null;
+            updateMapLink(id);
+          }
+        });
       });
 
       /* ---------- البداية: قراءة الرابط العميق ---------- */
