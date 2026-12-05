@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0A2A5E" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ليمون مشوار" />
+    <title>ليمون مشوار</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue: #0057B8;
+        --blue-dark: #00468f;
+        --lemon: #B5E02B;
+        --navy: #0A2A5E;
+        --lemon-light: #EAF6C2;
+        --bg: #F4F7FB;
+        --ink: #10243F;
+        --card: #ffffff;
+        --muted: #47617f;
+        --line: #d5e1ef;
+        --danger: #b3261e;
+        --danger-bg: #fdecea;
+        --ok-bg: #eef7d8;
+        --shadow: 0 2px 10px rgba(10, 42, 94, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1c38;
+          --ink: #eaf1fb;
+          --card: #12294f;
+          --muted: #a9bedd;
+          --line: #2b4470;
+          --danger: #ff9d94;
+          --danger-bg: #4a1f1c;
+          --ok-bg: #2c3d14;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Cairo", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      button { font-family: inherit; cursor: pointer; }
+      input, select, textarea { font-family: inherit; font-size: 1rem; color: var(--ink); }
+      a { color: var(--blue); }
+      @media (prefers-color-scheme: dark) { a { color: #7db8f0; } }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Header ---------- */
+      header.topbar {
+        background: var(--navy);
+        color: #fff;
+      }
+      .topbar-in {
+        max-width: 760px; margin: 0 auto; padding: 12px 16px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand svg { width: 44px; height: 44px; flex: none; }
+      .brand .bname { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+      .brand .bslogan { font-size: .82rem; color: var(--lemon-light); line-height: 1.3; }
+      nav.mainnav { margin-inline-start: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+      nav.mainnav button {
+        background: transparent; border: 1px solid rgba(255,255,255,.35);
+        color: #fff; border-radius: 10px; padding: 6px 12px;
+        font-size: .92rem; font-weight: 700; min-height: 2.75rem;
+      }
+      nav.mainnav button.active { background: var(--lemon); border-color: var(--lemon); color: var(--navy); }
+      nav.mainnav button:focus-visible { outline: 3px solid var(--lemon); outline-offset: 2px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--blue);
+        color: #fff;
+        border-radius: 0 0 22px 22px;
+        padding: 28px 20px 30px;
+        text-align: center;
+        margin: 0 -16px;
+      }
+      .hero .logoA { width: 110px; height: 110px; }
+      .hero h1 { font-size: 1.9rem; font-weight: 900; margin: 10px 0 6px; line-height: 1.35; }
+      .slogan-chip {
+        display: inline-block; background: var(--lemon); color: var(--navy);
+        font-weight: 800; border-radius: 999px; padding: 2px 16px; font-size: 1rem;
+      }
+      .hero p.lead { max-width: 560px; margin: 14px auto 0; font-size: 1.05rem; }
+      .hero .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+      .btn {
+        border: none; border-radius: 12px; padding: 10px 22px;
+        font-size: 1.05rem; font-weight: 800; min-height: 3.25rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        text-decoration: none;
+      }
+      .btn-lemon { background: var(--lemon); color: var(--navy); }
+      .btn-white { background: #fff; color: var(--navy); }
+      .btn-blue { background: var(--blue); color: #fff; }
+      .btn-navy { background: var(--navy); color: #fff; }
+      .btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+      @media (prefers-color-scheme: dark) { .btn-outline { color: #7db8f0; border-color: #7db8f0; } }
+      .btn-block { width: 100%; }
+      .btn:disabled { opacity: .55; cursor: not-allowed; }
+      .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--blue); outline-offset: 2px;
+      }
+
+      /* ---------- Sections / cards ---------- */
+      section.view { display: none; }
+      section.view.show { display: block; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px; margin-top: 20px;
+      }
+      h2.sec { font-size: 1.35rem; font-weight: 900; color: var(--navy); margin: 0 0 6px; }
+      @media (prefers-color-scheme: dark) { h2.sec { color: #fff; } }
+      .sub { color: var(--muted); margin: 0 0 14px; }
+
+      .steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+      .steps li {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+        font-weight: 700;
+      }
+      .steps .num {
+        flex: none; width: 36px; height: 36px; border-radius: 50%;
+        background: var(--blue); color: #fff; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+      }
+      .areas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+      .area-tag {
+        border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: .95rem;
+        background: var(--lemon-light); color: var(--navy); border: 1px solid var(--line);
+      }
+      .area-tag.soon { background: transparent; color: var(--muted); border-style: dashed; }
+
+      /* ---------- Forms ---------- */
+      .field { margin-bottom: 16px; }
+      .field label.lbl { display: block; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+      @media (prefers-color-scheme: dark) { .field label.lbl { color: #fff; } }
+      .field input[type="text"], .field input[type="tel"], .field input[type="time"],
+      .field input[type="number"], .field select, .field textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; background: var(--card);
+      }
+      .field textarea { min-height: 76px; resize: vertical; }
+      .field .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+      .err { display: none; color: var(--danger); font-weight: 700; font-size: .92rem; margin-top: 6px; }
+      .err.show { display: block; }
+      .field.invalid input { border-color: var(--danger); }
+
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .chips label {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px;
+        font-weight: 700; cursor: pointer; min-height: 2.75rem; background: var(--card);
+      }
+      .chips input[type="radio"] { accent-color: var(--blue); width: 18px; height: 18px; }
+      .chips label:has(input:checked) { border-color: var(--blue); background: var(--lemon-light); color: var(--navy); }
+      .chips label.disabled { opacity: .55; cursor: not-allowed; }
+
+      /* ---------- Confirmation ---------- */
+      .summary-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+      .summary-box dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+      .summary-box dt { font-weight: 800; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .summary-box dt { color: #fff; } }
+      .summary-box dd { margin: 0; }
+      .paste-box {
+        background: var(--navy); color: #fff; border-radius: 12px; padding: 14px 16px;
+        font-size: 1rem; line-height: 1.9; word-break: break-word; white-space: pre-wrap;
+      }
+      .note-box {
+        background: var(--lemon-light); color: var(--navy); border-radius: 12px;
+        padding: 14px 16px; font-weight: 700; margin-top: 16px;
+      }
+      .group-missing {
+        background: var(--ok-bg); border: 1.5px dashed var(--blue); color: var(--ink);
+        border-radius: 12px; padding: 14px 16px; font-weight: 800; text-align: center; margin-top: 12px;
+      }
+      .copied-msg { display: none; color: var(--blue); font-weight: 800; margin-top: 8px; }
+      .copied-msg.show { display: block; }
+      @media (prefers-color-scheme: dark) { .copied-msg { color: #7db8f0; } }
+      .stack { display: grid; gap: 10px; margin-top: 16px; }
+
+      /* ---------- Orders list ---------- */
+      .order-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--card); }
+      .order-item .route { font-weight: 900; font-size: 1.05rem; }
+      .order-item .meta { color: var(--muted); font-size: .92rem; }
+      .status {
+        display: inline-block; background: var(--lemon); color: var(--navy);
+        font-weight: 800; border-radius: 999px; padding: 0 12px; font-size: .85rem; margin-top: 6px;
+      }
+      .empty { text-align: center; color: var(--muted); padding: 22px 10px; font-weight: 700; }
+
+      /* ---------- Admin ---------- */
+      .admin-note {
+        background: var(--lemon-light); color: var(--navy); border-radius: 12px;
+        padding: 14px 16px; font-weight: 700;
+      }
+      .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .counter { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+      .counter .n { font-size: 1.8rem; font-weight: 900; color: var(--blue); line-height: 1.2; }
+      @media (prefers-color-scheme: dark) { .counter .n { color: #7db8f0; } }
+      .counter .t { font-weight: 700; color: var(--muted); font-size: .92rem; }
+      .tbl-wrap { margin-top: 10px; display: grid; gap: 10px; }
+      .tbl-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--card); font-size: .95rem; }
+      .tbl-item b { color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .tbl-item b { color: #fff; } }
+      h3.subh { margin: 22px 0 4px; font-size: 1.1rem; font-weight: 900; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { h3.subh { color: #fff; } }
+
+      footer.foot { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 34px; }
+      footer.foot .flogo { width: 40px; height: 40px; }
+      .hidden { display: none !important; }
+
+      /* ---------- تثبيت التطبيق (PWA) ---------- */
+      .install-box { text-align: center; }
+      .install-hint { color: var(--muted); font-weight: 700; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- تعريفات الشعارين (ليمون v4) — تُستخدم كما هي -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="markA"><circle cx="60" cy="42" r="26" fill="#B5E02B" stroke="#8FAE1F" stroke-width="3"/><path d="M60 18v48M36 42h48M43 25l34 34M77 25L43 59" stroke="#EAF6C2" stroke-width="2" opacity=".8"/><rect x="16" y="56" width="88" height="50" rx="9" fill="#0057B8"/><rect x="16" y="56" width="88" height="12" rx="6" fill="#0A2A5E"/><path d="M44 86q16 12 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="markB"><rect width="120" height="120" rx="28" fill="#0A2A5E"/><circle cx="54" cy="52" r="30" fill="none" stroke="#fff" stroke-width="9"/><path d="M77 76l26 26" stroke="#fff" stroke-width="11" stroke-linecap="round"/><ellipse cx="54" cy="52" rx="19" ry="15" fill="#B5E02B" transform="rotate(-25 54 52)"/><path d="M62 38q10-8 16-4-2 9-12 10z" fill="#EAF6C2"/></g>
+      </defs>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <svg viewBox="0 0 120 120" role="img" aria-label="شعار ليمون مشوار"><use href="#markA"/></svg>
+          <div>
+            <div class="bname">ليمون مشوار</div>
+            <div class="bslogan">كل طلباتك… لباب البيت</div>
+          </div>
+        </div>
+        <nav class="mainnav" aria-label="التنقل الرئيسي">
+          <button type="button" data-nav="home">الرئيسية</button>
+          <button type="button" data-nav="ride">اطلب مشوار</button>
+          <button type="button" data-nav="orders">طلباتي</button>
+          <button type="button" data-nav="driver">سجّل كسائق</button>
+          <button type="button" data-nav="admin">الإدارة</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ============ الرئيسية ============ -->
+      <section class="view" id="view-home">
+        <div class="hero">
+          <svg class="logoA" viewBox="0 0 120 120" role="img" aria-label="شعار ليمون مشوار"><use href="#markA"/></svg>
+          <h1>اطلب توكتوك… وهيجيلك لحد البيت</h1>
+          <span class="slogan-chip">كل طلباتك… لباب البيت</span>
+          <p class="lead">
+            اطلب مشوار توكتوك من هنا، وطلبك هيظهر للسائقين المسجلين في مجموعة واتساب
+            «سائقي ليمون مشوار» — أول سائق يرد عليك هو اللي هياخد المشوار،
+            والأجرة بالاتفاق مع السائق.
+          </p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-lemon" data-nav="ride">اطلب مشوار</button>
+            <button type="button" class="btn btn-white" data-nav="driver">سجّل كسائق</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="sec">إزاي بيشتغل؟</h2>
+          <ol class="steps">
+            <li><span class="num">١</span> اطلب مشوار من الاستمارة</li>
+            <li><span class="num">٢</span> الصق الطلب في مجموعة السائقين على واتساب</li>
+            <li><span class="num">٣</span> أول سائق يرد ياخد المشوار</li>
+            <li><span class="num">٤</span> اتفق على الأجرة مع السائق واركب</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2 class="sec">مناطق الخدمة</h2>
+          <p class="sub">ليمون مشوار شغال دلوقتي في:</p>
+          <div class="areas">
+            <span class="area-tag">صبيح</span>
+            <span class="area-tag">ههيا</span>
+            <span class="area-tag soon">الزقازيق — قريبًا</span>
+          </div>
+        </div>
+
+        <div class="card install-box hidden" id="pwaInstall">
+          <button type="button" class="btn btn-navy btn-block hidden" id="installBtn">ثبّت التطبيق على هاتفك</button>
+          <p class="install-hint hidden" id="iosHint">من قائمة المشاركة اختر «أضف إلى الشاشة الرئيسية»</p>
+        </div>
+      </section>
+
+      <!-- ============ استمارة طلب المشوار ============ -->
+      <section class="view" id="view-ride">
+        <div class="card">
+          <h2 class="sec">اطلب مشوار توكتوك</h2>
+          <p class="sub">املأ البيانات وهنجهّز لك نص الطلب جاهز للصق في مجموعة السائقين.</p>
+          <form id="rideForm" novalidate>
+            <div class="field">
+              <label class="lbl" for="rFrom">من (نقطة الانطلاق)</label>
+              <input type="text" id="rFrom" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
+              <div class="err" id="errFrom">من فضلك اكتب نقطة الانطلاق.</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="rTo">إلى (الوجهة)</label>
+              <input type="text" id="rTo" placeholder="مثال: ههيا — محطة القطر" autocomplete="off" />
+              <div class="err" id="errTo">من فضلك اكتب الوجهة.</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="rName">الاسم</label>
+              <input type="text" id="rName" placeholder="اسمك" autocomplete="name" />
+              <div class="err" id="errName">من فضلك اكتب اسمك.</div>
+            </div>
+            <div class="field" id="ridePhoneField">
+              <label class="lbl" for="rPhone">رقم التليفون</label>
+              <input type="tel" id="rPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
+              <div class="hint">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — السائق هيتواصل معاك عليه.</div>
+              <div class="err" id="errPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="lblPass">عدد الركاب</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lblPass">
+                <label><input type="radio" name="rPass" value="1" checked /> راكب واحد</label>
+                <label><input type="radio" name="rPass" value="2" /> راكبان</label>
+                <label><input type="radio" name="rPass" value="3" /> ٣ ركاب</label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="lblWhen">الوقت</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lblWhen">
+                <label><input type="radio" name="rWhen" value="now" checked /> الآن</label>
+                <label><input type="radio" name="rWhen" value="later" /> لاحقًا</label>
+              </div>
+            </div>
+            <div class="field hidden" id="laterField">
+              <label class="lbl" for="rTime">الساعة كام؟</label>
+              <input type="time" id="rTime" />
+              <div class="err" id="errTime">من فضلك اختر الوقت.</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="rNotes">ملاحظات (اختياري)</label>
+              <textarea id="rNotes" placeholder="أي تفاصيل تساعد السائق، زي علامة مميزة للمكان"></textarea>
+            </div>
+            <button type="submit" class="btn btn-blue btn-block">اطلب مشوار</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ تأكيد الطلب ============ -->
+      <section class="view" id="view-confirm">
+        <div class="card">
+          <h2 class="sec">طلبك جاهز ✅</h2>
+          <p class="sub">ده ملخص مشوارك:</p>
+          <div class="summary-box"><dl id="rideSummary"></dl></div>
+
+          <h3 class="subh">نص الطلب الجاهز للصق</h3>
+          <div class="paste-box" id="ridePasteText"></div>
+          <div class="stack">
+            <button type="button" class="btn btn-blue btn-block" id="copyRideBtn">انسخ الطلب</button>
+            <div class="copied-msg" id="copiedMsg">اتنسخ ✅ الصقه دلوقتي في مجموعة السائقين.</div>
+            <div id="groupArea"></div>
+          </div>
+
+          <div class="note-box">
+            الصق الطلب في المجموعة، وأول سائق يرد عليك هو اللي هياخد المشوار،
+            والأجرة بالاتفاق مع السائق.
+          </div>
+
+          <div class="stack">
+            <button type="button" class="btn btn-outline btn-block" data-nav="orders">شوف طلباتي</button>
+            <button type="button" class="btn btn-outline btn-block" data-nav="ride">اطلب مشوار تاني</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ طلباتي ============ -->
+      <section class="view" id="view-orders">
+        <div class="card">
+          <h2 class="sec">طلباتي</h2>
+          <p class="sub">طلبات الجلسة الحالية فقط — بتختفي لما تقفل الصفحة.</p>
+          <div id="ordersList"></div>
+          <button type="button" class="btn btn-blue btn-block" data-nav="ride">اطلب مشوار جديد</button>
+        </div>
+      </section>
+
+      <!-- ============ تسجيل سائق ============ -->
+      <section class="view" id="view-driver">
+        <div class="card">
+          <h2 class="sec">سجّل كسائق توكتوك</h2>
+          <p class="sub">سجّل بياناتك وهنضيفك لمجموعة «سائقي ليمون مشوار» على واتساب عشان توصلك المشاوير أول ما تتطلب.</p>
+          <form id="driverForm" novalidate>
+            <div class="field">
+              <label class="lbl" for="dName">الاسم</label>
+              <input type="text" id="dName" placeholder="اسمك بالكامل" autocomplete="name" />
+              <div class="err" id="errDName">من فضلك اكتب اسمك.</div>
+            </div>
+            <div class="field" id="driverPhoneField">
+              <label class="lbl" for="dPhone">رقم التليفون (واتساب)</label>
+              <input type="tel" id="dPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
+              <div class="hint">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — هنضيف الرقم ده لمجموعة السائقين.</div>
+              <div class="err" id="errDPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="dArea">المنطقة</label>
+              <select id="dArea">
+                <option value="صبيح">صبيح</option>
+                <option value="ههيا">ههيا</option>
+                <option value="" disabled>الزقازيق — قريبًا</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="lbl" id="lblLic">حالة الرخصة</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lblLic">
+                <label><input type="radio" name="dLic" value="عندي رخصة" checked /> عندي رخصة</label>
+                <label><input type="radio" name="dLic" value="الرخصة منتهية" /> الرخصة منتهية</label>
+                <label><input type="radio" name="dLic" value="ماعنديش رخصة" /> ماعنديش رخصة</label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="lblAvail">التوفر</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lblAvail">
+                <label><input type="radio" name="dAvail" value="now" checked /> متاح الآن</label>
+                <label><input type="radio" name="dAvail" value="times" /> متاح أوقات معينة</label>
+              </div>
+            </div>
+            <div class="field hidden" id="availTimesField">
+              <label class="lbl" for="dTimes">الأوقات المتاح فيها</label>
+              <input type="text" id="dTimes" placeholder="مثال: من ٨ صباحًا لـ ١٠ بالليل" autocomplete="off" />
+              <div class="err" id="errDTimes">من فضلك اكتب الأوقات المتاح فيها.</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="dNotes">ملاحظات (اختياري)</label>
+              <textarea id="dNotes" placeholder="أي حاجة تحب نعرفها"></textarea>
+            </div>
+            <button type="submit" class="btn btn-blue btn-block">سجّل كسائق</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ تأكيد تسجيل السائق ============ -->
+      <section class="view" id="view-driver-confirm">
+        <div class="card">
+          <h2 class="sec">تمام، خطوة أخيرة ✅</h2>
+          <div class="note-box" style="margin-top:0">
+            ابعت طلبك على واتساب، وهنضيفك لمجموعة السائقين.
+          </div>
+          <p class="sub" style="margin-top:14px">دوس الزرار اللي تحت وهيفتح واتساب برسالة جاهزة فيها بياناتك — ابعتها زي ما هي.</p>
+          <div class="summary-box"><dl id="driverSummary"></dl></div>
+          <div class="stack">
+            <a class="btn btn-lemon btn-block" id="driverWaBtn" href="#" target="_blank" rel="noopener">ابعت طلبك على واتساب</a>
+            <button type="button" class="btn btn-outline btn-block" data-nav="home">رجوع للرئيسية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ الإدارة ============ -->
+      <section class="view" id="view-admin">
+        <div class="card">
+          <h2 class="sec">إدارة ليمون مشوار</h2>
+          <div class="admin-note">
+            ملحوظة مهمة: السجل الدائم هو واتساب ومجموعة السائقين — الصفحة دي بتعرض
+            طلبات وتسجيلات جلسة المتصفح الحالية فقط، وكل حاجة فيها بتختفي لما تقفل الصفحة.
+          </div>
+
+          <!-- إعداد الرقم السري لأول مرة -->
+          <div id="adminSetup" class="hidden" style="margin-top:18px">
+            <p class="sub">أول مرة هنا: اختر رقمًا سريًا (PIN) للإدارة. الرقم ده بيتحفظ في المتصفح ده بس.</p>
+            <form id="pinSetupForm" novalidate>
+              <div class="field">
+                <label class="lbl" for="pinNew">الرقم السري الجديد</label>
+                <input type="tel" id="pinNew" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="٤ أرقام على الأقل" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="lbl" for="pinConfirm">أكّد الرقم السري</label>
+                <input type="tel" id="pinConfirm" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="off" />
+                <div class="err" id="errPinSetup">الرقم السري لازم يكون ٤ أرقام على الأقل، والتأكيد لازم يطابق الرقم.</div>
+              </div>
+              <button type="submit" class="btn btn-blue btn-block">حفظ الرقم السري ودخول</button>
+            </form>
+          </div>
+
+          <!-- إدخال الرقم السري -->
+          <div id="adminLock" class="hidden" style="margin-top:18px">
+            <p class="sub">ادخل الرقم السري للإدارة عشان تفتح الصفحة.</p>
+            <form id="pinForm" novalidate>
+              <div class="field">
+                <label class="lbl" for="pinEnter">الرقم السري</label>
+                <input type="tel" id="pinEnter" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="off" />
+                <div class="err" id="errPin">الرقم السري غير صحيح — حاول تاني.</div>
+              </div>
+              <button type="submit" class="btn btn-blue btn-block">دخول</button>
+            </form>
+          </div>
+
+          <!-- محتوى الإدارة -->
+          <div id="adminBody" class="hidden">
+            <div class="counters">
+              <div class="counter"><div class="n" id="cntRides">0</div><div class="t">طلبات مشاوير الجلسة</div></div>
+              <div class="counter"><div class="n" id="cntDrivers">0</div><div class="t">تسجيلات سائقين الجلسة</div></div>
+            </div>
+
+            <h3 class="subh">طلبات المشاوير (الجلسة)</h3>
+            <div class="tbl-wrap" id="adminRides"></div>
+
+            <h3 class="subh">تسجيلات السائقين (الجلسة)</h3>
+            <div class="tbl-wrap" id="adminDrivers"></div>
+
+            <div class="stack">
+              <button type="button" class="btn btn-outline btn-block" id="adminLogout">قفل الإدارة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <svg class="flogo" viewBox="0 0 120 120" role="img" aria-label="شعار ليمون"><use href="#markB"/></svg>
+        <div>ليمون مشوار — صبيح وههيا · الأجرة بالاتفاق مع السائق</div>
+      </footer>
+    </div>
+
+    <script>
+      // ============================================================
+      // رابط مجموعة واتساب «سائقي ليمون مشوار»:
+      // الرابط مضاف — ده رابط مجموعة «سائقي ليمون مشوار» اللي
+      // السائقين المسجلين بيوصلوا ليها المشاوير، وزر «انضم لمجموعة
+      // سائقي ليمون مشوار» بيفتحه. لو الرابط فاضي، التطبيق بيقول
+      // للمستخدم إن الرابط لسه ما اتضافش، وزر نسخ الطلب بيضل شغال.
+      const DRIVERS_GROUP_LINK = "https://chat.whatsapp.com/FPqBzXh6qlID4H1wV2sbml";
+      // ============================================================
+
+      var PLATFORM_WHATSAPP = "201288904626";
+
+      // حالة الجلسة فقط — في الذاكرة، وبتختفي عند إغلاق الصفحة
+      var sessionRides = [];
+      var sessionDrivers = [];
+      var adminPin = null;       // الرقم السري محفوظ في ذاكرة الجلسة بالمتصفح ده بس
+      var adminUnlocked = false;
+
+      function $(id) { return document.getElementById(id); }
+
+      function validEgyptPhone(v) {
+        return /^01[0-9]{9}$/.test(String(v || "").trim());
+      }
+
+      function fmtTime(d) {
+        var h = d.getHours(), m = d.getMinutes();
+        var suffix = h >= 12 ? "مساءً" : "صباحًا";
+        var h12 = h % 12; if (h12 === 0) h12 = 12;
+        return h12 + ":" + (m < 10 ? "0" + m : m) + " " + suffix;
+      }
+      function fmtTimeInput(v) {
+        // v بصيغة HH:MM من حقل الوقت
+        var parts = v.split(":");
+        var d = new Date(); d.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+        return fmtTime(d);
+      }
+
+      /* ---------- التنقل ---------- */
+      var VIEWS = ["home", "ride", "confirm", "orders", "driver", "driver-confirm", "admin"];
+      var currentView = null;
+      function show(view) {
+        currentView = view;
+        VIEWS.forEach(function (v) {
+          $("view-" + v).classList.toggle("show", v === view);
+        });
+        var navKey = view === "confirm" ? "ride" : (view === "driver-confirm" ? "driver" : view);
+        document.querySelectorAll("nav.mainnav button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-nav") === navKey);
+        });
+        if (view === "orders") renderOrders();
+        if (view === "admin") renderAdminGate();
+        window.scrollTo(0, 0);
+      }
+      function go(view) {
+        var target = "#" + view;
+        if (location.hash === target) { show(view); }
+        else { location.hash = target; }
+      }
+      function routeFromHash() {
+        var h = (location.hash || "").replace(/^#\/?/, "");
+        if (h === "driver") show("driver");
+        else if (h === "admin") show("admin");
+        else if (h === "ride") show("ride");
+        else if (h === "orders") show("orders");
+        else show("home");
+      }
+      // إعادة تطبيق الرابط العميق بعد اكتمال التحميل: لو الهاش وصل
+      // متأخر (بعد ما السكربت اشتغل) النموذج يفتح برضه — لكن من غير
+      // ما نقطع على المستخدم لو كان اتنقّل خلاص لأي شاشة غير الرئيسية
+      function routeDeepLink() {
+        if (currentView !== null && currentView !== "home") return;
+        routeFromHash();
+      }
+      document.querySelectorAll("[data-nav]").forEach(function (el) {
+        el.addEventListener("click", function () { go(el.getAttribute("data-nav")); });
+      });
+      window.addEventListener("hashchange", routeFromHash);
+
+      /* ---------- استمارة المشوار ---------- */
+      document.querySelectorAll('input[name="rWhen"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          var later = document.querySelector('input[name="rWhen"]:checked').value === "later";
+          $("laterField").classList.toggle("hidden", !later);
+        });
+      });
+
+      function setErr(inputId, errId, fieldId, bad) {
+        $(errId).classList.toggle("show", bad);
+        if (fieldId) $(fieldId).classList.toggle("invalid", bad);
+        return !bad;
+      }
+
+      $("rideForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var from = $("rFrom").value.trim();
+        var to = $("rTo").value.trim();
+        var name = $("rName").value.trim();
+        var phone = $("rPhone").value.trim();
+        var pass = document.querySelector('input[name="rPass"]:checked').value;
+        var whenSel = document.querySelector('input[name="rWhen"]:checked').value;
+        var notes = $("rNotes").value.trim();
+
+        var ok = true;
+        ok = setErr("rFrom", "errFrom", null, !from) && ok;
+        ok = setErr("rTo", "errTo", null, !to) && ok;
+        ok = setErr("rName", "errName", null, !name) && ok;
+        ok = setErr("rPhone", "errPhone", "ridePhoneField", !validEgyptPhone(phone)) && ok;
+
+        var whenText = "الآن";
+        if (whenSel === "later") {
+          var t = $("rTime").value;
+          ok = setErr("rTime", "errTime", null, !t) && ok;
+          if (t) whenText = "لاحقًا — الساعة " + fmtTimeInput(t);
+        }
+        if (!ok) return;
+
+        var ride = {
+          from: from, to: to, name: name, phone: phone,
+          pass: pass, when: whenText, notes: notes,
+          createdAt: new Date()
+        };
+        sessionRides.push(ride);
+
+        // ملخص الطلب
+        var rows = [
+          ["من", ride.from], ["إلى", ride.to], ["الاسم", ride.name],
+          ["التليفون", ride.phone], ["عدد الركاب", ride.pass],
+          ["الوقت", ride.when]
+        ];
+        if (ride.notes) rows.push(["ملاحظات", ride.notes]);
+        $("rideSummary").innerHTML = rows.map(function (r) {
+          return "<dt>" + r[0] + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
+        }).join("");
+
+        // نص الطلب الجاهز للصق
+        var txt = "مشوار توكتوك — من: " + ride.from + " إلى: " + ride.to +
+          " — الاسم: " + ride.name + " — التليفون: " + ride.phone +
+          " — الركاب: " + ride.pass + " — الوقت: " + ride.when;
+        if (ride.notes) txt += " — ملاحظات: " + ride.notes;
+        $("ridePasteText").textContent = txt;
+        $("copiedMsg").classList.remove("show");
+
+        // زر / حالة رابط مجموعة السائقين
+        var ga = $("groupArea");
+        if (DRIVERS_GROUP_LINK) {
+          ga.innerHTML = "";
+          var a = document.createElement("a");
+          a.className = "btn btn-lemon btn-block";
+          a.href = DRIVERS_GROUP_LINK;
+          a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "انضم لمجموعة سائقي ليمون مشوار";
+          ga.appendChild(a);
+        } else {
+          ga.innerHTML = '<div class="group-missing">رابط المجموعة لسه ما اتضافش — هيتضاف قريب</div>';
+        }
+
+        show("confirm");
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- نسخ الطلب ---------- */
+      $("copyRideBtn").addEventListener("click", function () {
+        var text = $("ridePasteText").textContent;
+        function done() { $("copiedMsg").classList.add("show"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* ---------- طلباتي ---------- */
+      function renderOrders() {
+        var box = $("ordersList");
+        if (!sessionRides.length) {
+          box.innerHTML = '<div class="empty">لسه ما طلبتش مشاوير في الجلسة دي.</div>';
+          return;
+        }
+        box.innerHTML = sessionRides.slice().reverse().map(function (r) {
+          return '<div class="order-item">' +
+            '<div class="route">من ' + escapeHtml(r.from) + " ← إلى " + escapeHtml(r.to) + "</div>" +
+            '<div class="meta">الركاب: ' + escapeHtml(r.pass) + " · الوقت: " + escapeHtml(r.when) +
+            " · اتطلب الساعة " + fmtTime(r.createdAt) + "</div>" +
+            '<span class="status">بانتظار سائق</span>' +
+            "</div>";
+        }).join("");
+      }
+
+      /* ---------- تسجيل السائق ---------- */
+      document.querySelectorAll('input[name="dAvail"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          var times = document.querySelector('input[name="dAvail"]:checked').value === "times";
+          $("availTimesField").classList.toggle("hidden", !times);
+        });
+      });
+
+      $("driverForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("dName").value.trim();
+        var phone = $("dPhone").value.trim();
+        var area = $("dArea").value;
+        var lic = document.querySelector('input[name="dLic"]:checked').value;
+        var availSel = document.querySelector('input[name="dAvail"]:checked').value;
+        var times = $("dTimes").value.trim();
+        var notes = $("dNotes").value.trim();
+
+        var ok = true;
+        ok = setErr("dName", "errDName", null, !name) && ok;
+        ok = setErr("dPhone", "errDPhone", "driverPhoneField", !validEgyptPhone(phone)) && ok;
+        var availText = "متاح الآن";
+        if (availSel === "times") {
+          ok = setErr("dTimes", "errDTimes", null, !times) && ok;
+          availText = "متاح أوقات معينة: " + times;
+        }
+        if (!ok) return;
+
+        var driver = {
+          name: name, phone: phone, area: area, lic: lic,
+          avail: availText, notes: notes, createdAt: new Date()
+        };
+        sessionDrivers.push(driver);
+
+        var rows = [
+          ["الاسم", driver.name], ["التليفون", driver.phone], ["المنطقة", driver.area],
+          ["حالة الرخصة", driver.lic], ["التوفر", driver.avail]
+        ];
+        if (driver.notes) rows.push(["ملاحظات", driver.notes]);
+        $("driverSummary").innerHTML = rows.map(function (r) {
+          return "<dt>" + r[0] + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
+        }).join("");
+
+        var msg = "تسجيل سائق — ليمون مشوار\n" +
+          "الاسم: " + driver.name + "\n" +
+          "التليفون: " + driver.phone + "\n" +
+          "المنطقة: " + driver.area + "\n" +
+          "حالة الرخصة: " + driver.lic + "\n" +
+          "التوفر: " + driver.avail +
+          (driver.notes ? "\nملاحظات: " + driver.notes : "") +
+          "\nمن فضلكم ضيفوني لمجموعة سائقي ليمون مشوار.";
+        $("driverWaBtn").href = "https://wa.me/" + PLATFORM_WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+        show("driver-confirm");
+      });
+
+      /* ---------- الإدارة ---------- */
+      function renderAdminGate() {
+        var needsSetup = adminPin === null;
+        $("adminSetup").classList.toggle("hidden", !needsSetup);
+        $("adminLock").classList.toggle("hidden", needsSetup || adminUnlocked);
+        $("adminBody").classList.toggle("hidden", needsSetup || !adminUnlocked);
+        if (!needsSetup && adminUnlocked) renderAdminBody();
+      }
+      function renderAdminBody() {
+        $("cntRides").textContent = sessionRides.length;
+        $("cntDrivers").textContent = sessionDrivers.length;
+        $("adminRides").innerHTML = sessionRides.length ? sessionRides.slice().reverse().map(function (r) {
+          return '<div class="tbl-item"><b>' + escapeHtml(r.from) + " ← " + escapeHtml(r.to) + "</b><br>" +
+            escapeHtml(r.name) + " · " + escapeHtml(r.phone) + " · ركاب: " + escapeHtml(r.pass) +
+            " · " + escapeHtml(r.when) + " · " + fmtTime(r.createdAt) + " · الحالة: بانتظار سائق</div>";
+        }).join("") : '<div class="empty">لا توجد طلبات في الجلسة دي.</div>';
+        $("adminDrivers").innerHTML = sessionDrivers.length ? sessionDrivers.slice().reverse().map(function (d) {
+          return '<div class="tbl-item"><b>' + escapeHtml(d.name) + "</b> · " + escapeHtml(d.area) + "<br>" +
+            escapeHtml(d.phone) + " · الرخصة: " + escapeHtml(d.lic) + " · التوفر: " + escapeHtml(d.avail) +
+            " · " + fmtTime(d.createdAt) + "</div>";
+        }).join("") : '<div class="empty">لا توجد تسجيلات سائقين في الجلسة دي.</div>';
+      }
+
+      $("pinSetupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var p1 = $("pinNew").value.trim();
+        var p2 = $("pinConfirm").value.trim();
+        var bad = p1.length < 4 || p1 !== p2;
+        $("errPinSetup").classList.toggle("show", bad);
+        if (bad) return;
+        adminPin = p1;
+        adminUnlocked = true;
+        renderAdminGate();
+      });
+      $("pinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var bad = $("pinEnter").value.trim() !== adminPin;
+        $("errPin").classList.toggle("show", bad);
+        if (bad) return;
+        adminUnlocked = true;
+        $("pinEnter").value = "";
+        renderAdminGate();
+      });
+      $("adminLogout").addEventListener("click", function () {
+        adminUnlocked = false;
+        renderAdminGate();
+      });
+
+      /* ---------- البداية: قراءة الرابط العميق ---------- */
+      routeFromHash();
+      document.addEventListener("DOMContentLoaded", routeDeepLink);
+      window.addEventListener("load", routeDeepLink);
+      setTimeout(routeDeepLink, 300);
+      setTimeout(routeDeepLink, 1000);
+    </script>
+
+    <script>
+      /* ---------- PWA: تسجيل الـ Service Worker وزر التثبيت ---------- */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+
+      var deferredInstallPrompt = null;
+      var installBox = document.getElementById("pwaInstall");
+      var installBtn = document.getElementById("installBtn");
+      var iosHint = document.getElementById("iosHint");
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!isStandalone()) {
+          installBox.classList.remove("hidden");
+          installBtn.classList.remove("hidden");
+          iosHint.classList.add("hidden");
+        }
+      });
+
+      installBtn.addEventListener("click", function () {
+        if (!deferredInstallPrompt) return;
+        var installEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        /* تشغيل نافذة تثبيت المتصفح الأصلية التابعة لحدث beforeinstallprompt */
+        var showInstallDialog = installEvent.prompt;
+        showInstallDialog.call(installEvent);
+        if (installEvent.userChoice) {
+          installEvent.userChoice.then(function () {
+            installBox.classList.add("hidden");
+            installBtn.classList.add("hidden");
+          }, function () {});
+        }
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        installBox.classList.add("hidden");
+      });
+
+      /* آيفون/سفاري: لا يوجد beforeinstallprompt — سطر إرشاد بدل الزر */
+      (function () {
+        if (isStandalone()) return;
+        var ua = window.navigator.userAgent || "";
+        var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+          (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+        if (isIOS) {
+          installBox.classList.remove("hidden");
+          iosHint.classList.remove("hidden");
+        }
+      })();
+    </script>
+  </body>
+</html>
