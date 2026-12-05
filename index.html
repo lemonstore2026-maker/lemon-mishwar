@@ -993,7 +993,7 @@
         renderAdminGate();
       });
 
-      /* ---------- الخريطة التفاعلية (Leaflet + بلاطات CARTO — بيانات OpenStreetMap) ---------- */
+      /* ---------- الخريطة التفاعلية (Leaflet + بلاطات Esri World Street Map) ---------- */
       // المركز الافتراضي: ههيا/صبيح — الشرقية (30.6703, 31.5895)
       var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 };
       var MAP_DEFAULT_ZOOM = 13;
@@ -1074,10 +1074,9 @@
           var start = locationCoords[target] || MAP_DEFAULT;
           if (!mapObj) {
             mapObj = L.map("mapContainer").setView([start.lat, start.lng], MAP_DEFAULT_ZOOM);
-            L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-              subdomains: "abcd",
-              maxZoom: 20,
-              attribution: "© OpenStreetMap contributors © CARTO"
+            L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+              maxZoom: 18,
+              attribution: "Tiles © Esri — Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom"
             }).addTo(mapObj);
             mapMarker = L.marker([start.lat, start.lng], { draggable: true, icon: lemonPinIcon() }).addTo(mapObj);
             mapObj.on("click", function (e) { mapMarker.setLatLng(e.latlng); });
