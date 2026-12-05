@@ -306,18 +306,10 @@
       .map-msg.err-msg { color: var(--danger); }
       .map-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
       .map-actions .btn { flex: 1 1 auto; }
-      /* دبوس ليمون: أصفر بحد فحمي ونقطة فحمية */
+      /* دبوس ليمون: SVG مرسوم داخليًا جوه الـ divIcon — أصفر v5 #F5D928
+         بحد ونقطة فحمية، من غير أي صورة خارجية فمستحيل يظهر مكسور */
       .lemon-pin { background: transparent; border: none; }
-      .lemon-pin-inner {
-        width: 30px; height: 30px; border-radius: 50% 50% 50% 0;
-        background: var(--lemon-500); border: 2px solid var(--neutral-900);
-        transform: rotate(-45deg);
-        display: flex; align-items: center; justify-content: center;
-      }
-      .lemon-pin-inner::after {
-        content: ""; width: 10px; height: 10px; border-radius: 50%;
-        background: var(--neutral-900);
-      }
+      .lemon-pin svg { display: block; }
     </style>
   </head>
   <body>
@@ -1001,7 +993,7 @@
         renderAdminGate();
       });
 
-      /* ---------- الخريطة التفاعلية (Leaflet + OpenStreetMap) ---------- */
+      /* ---------- الخريطة التفاعلية (Leaflet + بلاطات CARTO — بيانات OpenStreetMap) ---------- */
       // المركز الافتراضي: ههيا/صبيح — الشرقية (30.6703, 31.5895)
       var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 };
       var MAP_DEFAULT_ZOOM = 13;
@@ -1062,9 +1054,9 @@
       function lemonPinIcon() {
         return L.divIcon({
           className: "lemon-pin",
-          html: '<div class="lemon-pin-inner"></div>',
-          iconSize: [30, 30],
-          iconAnchor: [15, 28]
+          html: '<svg width="36" height="44" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 42.5C18 42.5 3 26.6 3 16.2A15 15 0 1 1 33 16.2C33 26.6 18 42.5 18 42.5Z" fill="#F5D928" stroke="#202124" stroke-width="2"/><circle cx="18" cy="16" r="6" fill="#202124"/></svg>',
+          iconSize: [36, 44],
+          iconAnchor: [18, 42]
         });
       }
 
@@ -1082,9 +1074,10 @@
           var start = locationCoords[target] || MAP_DEFAULT;
           if (!mapObj) {
             mapObj = L.map("mapContainer").setView([start.lat, start.lng], MAP_DEFAULT_ZOOM);
-            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-              maxZoom: 19,
-              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+              subdomains: "abcd",
+              maxZoom: 20,
+              attribution: "© OpenStreetMap contributors © CARTO"
             }).addTo(mapObj);
             mapMarker = L.marker([start.lat, start.lng], { draggable: true, icon: lemonPinIcon() }).addTo(mapObj);
             mapObj.on("click", function (e) { mapMarker.setLatLng(e.latlng); });
@@ -1143,20 +1136,10 @@
         updateMapLink(target);
         closeMap();
         var input = $(target);
-        var fallback = "موقع على الخريطة (" + lat + ", " + lng + ")";
-        input.value = fallback;
-        // جلب العنوان بالعربية من Nominatim — ولو فشل يفضل النص الاحتياطي بالإحداثيات
-        try {
-          fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&accept-language=ar", {
-            headers: { "Accept": "application/json" }
-          }).then(function (res) {
-            if (!res.ok) throw new Error("reverse geocode failed");
-            return res.json();
-          }).then(function (data) {
-            // لا نكتب فوق تعديل يدوي عمله المستخدم بعد التأكيد
-            if (data && data.display_name && input.value === fallback) input.value = data.display_name;
-          }).catch(function () { /* يبقى النص الاحتياطي بالإحداثيات */ });
-        } catch (e) { /* يبقى النص الاحتياطي بالإحداثيات */ }
+        // نص المستخدم يفضل زي ما هو — ولو الحقل فاضي يتملا بموقع الخريطة وإحداثياته
+        if (!input.value.trim()) {
+          input.value = "موقع على الخريطة (" + lat + ", " + lng + ")";
+        }
       });
 
       // أي تعديل يدوي على الحقل يلغي الإحداثيات المحفوظة ورابطها
