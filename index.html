@@ -4,11 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#153D32" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#153D32" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E2A22" />
+    <meta name="description" content="ليمون مشوار — اطلب توكتوك في صبيح وههيا، وطلبك يوصل لسائقي ليمون مشوار على واتساب. الأجرة بالاتفاق مع السائق." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="ليمون مشوار" />
+    <meta property="og:description" content="اطلب توكتوك… وهيجيلك لحد البيت — صبيح وههيا، والأجرة بالاتفاق مع السائق." />
+    <meta property="og:url" content="https://lemonstore2026-maker.github.io/lemon-mishwar/" />
+    <meta property="og:image" content="https://lemonstore2026-maker.github.io/lemon-mishwar/icon-512.png" />
     <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-<link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="manifest" href="data:application/manifest+json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGN0Y1RTkiLCAiZGlyIjogInJ0bCIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiaWNvbnMiOiBbeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInNyYyI6ICJpY29uLTE5Mi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInNyYyI6ICJpY29uLTUxMi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogIm1hc2thYmxlIiwgInNpemVzIjogIjUxMng1MTIiLCAic3JjIjogImljb24tbWFza2FibGUucG5nIiwgInR5cGUiOiAiaW1hZ2UvcG5nIn1dLCAibGFuZyI6ICJhciIsICJuYW1lIjogItmE2YrZhdmI2YYg2YXYtNmI2KfYsSIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsICJzY29wZSI6ICIuLyIsICJzaG9ydF9uYW1lIjogItmE2YrZhdmI2YYg2YXYtNmI2KfYsSIsICJzdGFydF91cmwiOiAiLi9pbmRleC5odG1sIiwgInRoZW1lX2NvbG9yIjogIiMxNTNEMzIiLCAiaWQiOiAiLi9pbmRleC5odG1sIn0=" />
+<link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -382,10 +389,34 @@
       .map-close { background: var(--forest); color: var(--lime); border-color: var(--forest); border-radius: 14px; }
       footer.foot .flogo { width: 48px; height: 48px; }
 
+      /* ---------- QC: تباين/تركيز/تجاوز/لمس ---------- */
+      :root { --field-line: #7E8F82; }
+      ::placeholder { color: var(--muted); opacity: 1; }
+      :focus-visible { outline: 3px solid var(--forest) !important; outline-offset: 2px; box-shadow: 0 0 0 6px var(--citrus); }
+      @media (prefers-color-scheme: dark) {
+        :focus-visible { outline-color: var(--lime) !important; box-shadow: 0 0 0 6px var(--forest); }
+        .btn-dark { border-color: var(--lime); }
+      }
+      .summary-box dd, .tbl-item, .order-item .route { overflow-wrap: anywhere; }
+      .map-link a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+      .topbar-in { padding-top: calc(12px + env(safe-area-inset-top)); }
+      .wrap { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+      .btn-map:disabled { opacity: .55; cursor: not-allowed; }
+      section.view h1:focus, section.view h2:focus,
+      section.view h1:focus-visible, section.view h2:focus-visible { outline: none !important; box-shadow: none; }
+      @media (max-width: 480px) {
+        .summary-box dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .summary-box dt { margin-top: 10px; }
+        .summary-box dt:first-child { margin-top: 0; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition: none !important; animation: none !important; }
       }
     </style>
+    <!-- مكتبة أيقونات LEMON 2027 المركزية: أيقونة واحدة معتمدة لكل وظيفة، SVG حقيقية -->
+    <link rel="stylesheet" href="assets/lemon-2027-icons/lemon-icons.css" />
+    <link rel="stylesheet" href="assets/customize.css" />
   </head>
   <body>
     <!-- رمز الشعار (LEMON 2027) — الهندسة من assets/logo/ (شريحة ليمون هندسية):
@@ -415,20 +446,46 @@
           </div>
         </div>
         <nav class="mainnav" aria-label="التنقل الرئيسي">
-          <button type="button" data-nav="home">الرئيسية</button>
-          <button type="button" data-nav="ride">اطلب مشوار</button>
-          <button type="button" data-nav="orders">طلباتي</button>
-          <button type="button" data-nav="driver">سجّل كسائق</button>
-          <button type="button" data-nav="admin">الإدارة</button>
+          <span class="cz-nav-item" data-custom-id="nav-home" data-cz-label="تنقل: الرئيسية" data-cz-icon="home"><button type="button" data-nav="home"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-home-outline"/></svg><span>الرئيسية</span></button></span>
+          <span class="cz-nav-item" data-custom-id="nav-ride" data-cz-label="تنقل: اطلب مشوار" data-cz-icon="tuktuk"><button type="button" data-nav="ride"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg><span>اطلب مشوار</span></button></span>
+          <span class="cz-nav-item" data-custom-id="nav-orders" data-cz-label="تنقل: طلباتي" data-cz-icon="clipboard"><button type="button" data-nav="orders"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clipboard-outline"/></svg><span>طلباتي</span></button></span>
+          <span class="cz-nav-item" data-custom-id="nav-driver" data-cz-label="تنقل: سجّل كسائق" data-cz-icon="user"><button type="button" data-nav="driver"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-user-outline"/></svg><span>سجّل كسائق</span></button></span>
+          <span class="cz-nav-item" data-custom-id="nav-admin" data-cz-label="تنقل: الإدارة" data-cz-icon="dashboard"><button type="button" data-nav="admin"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-dashboard-outline"/></svg><span>الإدارة</span></button></span>
         </nav>
+        <button type="button" class="cz-customize-btn" id="customizeBtn" aria-pressed="false" aria-controls="czPanel" title="رتّب البطاقات والأقسام والتنقل بالسحب والإفلات"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-edit-outline"/></svg><span>تخصيص</span></button>
       </div>
     </header>
 
     <div class="wrap">
 
+      <!-- ============ لوحة إدارة التخصيص (سحب وإفلات) ============ -->
+      <section class="cz-panel hidden" id="czPanel" aria-labelledby="czPanelTitle">
+        <h2 id="czPanelTitle"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-edit-outline"/></svg> وضع التخصيص — رتّب على مزاجك</h2>
+        <p class="cz-lead">اسحب من المقبض <svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-drag-handle-outline"/></svg> لترتيب التنقل وأقسام الرئيسية والبطاقات السريعة — بالماوس أو اللمس — أو امسك المقبض بالمسافة وحرّك بالأسهم. العين للإخفاء والإظهار، وأيقونة كل بطاقة سريعة تتغير من القائمة. تقدر تسحب العناصر نفسها على الصفحة الرئيسية كمان.</p>
+        <div class="cz-note"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-info-outline"/></svg><span>الحفظ على هذا الجهاز فقط (localStorage): التطبيق ستاتيك بلا خادم، فترتيبك يفضل بعد التحديث على نفس الجهاز والمتصفح، لكنه لا ينتقل لجهاز آخر ولا يراه باقي المستخدمين.</span></div>
+        <p class="cz-status" id="czStatus" aria-hidden="true"></p>
+        <div class="cz-sr-only" id="czLive" role="status" aria-live="polite"></div>
+        <div class="cz-group">
+          <h3><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-menu-outline"/></svg> التنقل الرئيسي</h3>
+          <div class="cz-rows" id="czRowsNav"></div>
+        </div>
+        <div class="cz-group">
+          <h3><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-grid-outline"/></svg> أقسام الصفحة الرئيسية</h3>
+          <div class="cz-rows" id="czRowsSections"></div>
+        </div>
+        <div class="cz-group">
+          <h3><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-cat-mishwar-duotone"/></svg> البطاقات السريعة وأيقوناتها</h3>
+          <div class="cz-rows" id="czRowsQuick"></div>
+        </div>
+        <div class="cz-panel-actions">
+          <button type="button" class="btn btn-outline" id="czResetBtn"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-refresh-outline"/></svg><span>استعادة الترتيب الافتراضي</span></button>
+          <button type="button" class="btn btn-lemon" id="czDoneBtn"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-check-outline"/></svg><span>تم — إنهاء التخصيص</span></button>
+        </div>
+      </section>
+
       <!-- ============ الرئيسية ============ -->
       <section class="view" id="view-home">
-        <div class="hero">
+        <div class="hero" data-custom-id="sec-hero" data-cz-label="قسم الترحيب" data-cz-icon="cat-mishwar">
           <svg class="logoA" viewBox="0 0 120 120" role="img" aria-label="شعار ليمون مشوار"><use href="#markDark"/></svg>
           <h1>اطلب توكتوك… وهيجيلك لحد البيت</h1>
           <span class="slogan-chip">كل طلباتك… لباب البيت</span>
@@ -438,13 +495,25 @@
             والأجرة بالاتفاق مع السائق.
           </p>
           <div class="cta-row">
-            <button type="button" class="btn btn-lemon" data-nav="ride"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5 6.6 7.4A2 2 0 0 1 8.6 5.8h6.8a2 2 0 0 1 2 1.6L19 15.5"/><path d="M3 15.5h18"/><circle cx="6.8" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="17.2" cy="18" r="1.8"/><path d="M8.5 10h7"/></svg> اطلب مشوار</button>
-            <button type="button" class="btn btn-white" data-nav="driver"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.5 0 2.9.4 4 1.2"/><path d="M18 14v6M15 17h6"/></svg> سجّل كسائق</button>
+            <button type="button" class="btn btn-lemon" data-nav="ride"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg><span>اطلب مشوار</span></button>
+            <button type="button" class="btn btn-white" data-nav="driver"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-user-outline"/></svg><span>سجّل كسائق</span></button>
           </div>
         </div>
 
-        <div class="card">
-          <h2 class="sec">إزاي بيشتغل؟</h2>
+
+        <div class="card" data-custom-id="sec-quick" data-cz-label="البطاقات السريعة" data-cz-icon="grid">
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-grid-outline"/></svg> وصول سريع</h2>
+          <p class="sub">أهم حاجة في ليمون مشوار — رتّبها واخفي اللي مش محتاجه من زر «تخصيص» فوق.</p>
+          <div class="quick-grid" id="quickGrid" data-cz-axis="x">
+            <span class="cz-quick-wrap" data-custom-id="q-ride" data-cz-label="بطاقة: اطلب مشوار" data-cz-icon="tuktuk"><button type="button" class="quick-card" data-nav="ride"><span class="q-ic"><svg class="lemon-icon lemon-icon--32" width="32" height="32" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-duotone"/></svg></span><span class="q-title">اطلب مشوار</span><span class="q-sub">توكتوك يوصلك لحد الباب</span></button></span>
+            <span class="cz-quick-wrap" data-custom-id="q-orders" data-cz-label="بطاقة: طلباتي" data-cz-icon="clipboard"><button type="button" class="quick-card" data-nav="orders"><span class="q-ic"><svg class="lemon-icon lemon-icon--32" width="32" height="32" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clipboard-duotone"/></svg></span><span class="q-title">طلباتي</span><span class="q-sub">مشاوير الجلسة الحالية</span></button></span>
+            <span class="cz-quick-wrap" data-custom-id="q-driver" data-cz-label="بطاقة: سجّل كسائق" data-cz-icon="user"><button type="button" class="quick-card" data-nav="driver"><span class="q-ic"><svg class="lemon-icon lemon-icon--32" width="32" height="32" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-user-duotone"/></svg></span><span class="q-title">سجّل كسائق</span><span class="q-sub">انضم لمجموعة السائقين</span></button></span>
+            <span class="cz-quick-wrap" data-custom-id="q-admin" data-cz-label="بطاقة: الإدارة" data-cz-icon="dashboard"><button type="button" class="quick-card" data-nav="admin"><span class="q-ic"><svg class="lemon-icon lemon-icon--32" width="32" height="32" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-dashboard-duotone"/></svg></span><span class="q-title">الإدارة</span><span class="q-sub">طلبات وتسجيلات الجلسة</span></button></span>
+          </div>
+        </div>
+
+        <div class="card" data-custom-id="sec-steps" data-cz-label="إزاي بيشتغل؟" data-cz-icon="route">
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-route-outline"/></svg> إزاي بيشتغل؟</h2>
           <ol class="steps">
             <li><span class="num">١</span> اطلب مشوار من الاستمارة</li>
             <li><span class="num">٢</span> الصق الطلب في مجموعة السائقين على واتساب</li>
@@ -453,18 +522,18 @@
           </ol>
         </div>
 
-        <div class="card">
-          <h2 class="sec">مناطق الخدمة</h2>
+        <div class="card" data-custom-id="sec-areas" data-cz-label="مناطق الخدمة" data-cz-icon="location">
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg> مناطق الخدمة</h2>
           <p class="sub">ليمون مشوار شغال دلوقتي في:</p>
           <div class="areas">
-            <span class="area-tag">صبيح</span>
-            <span class="area-tag">ههيا</span>
-            <span class="area-tag soon">الزقازيق — قريبًا</span>
+            <span class="area-tag"><svg class="lemon-icon lemon-icon--16" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg> صبيح</span>
+            <span class="area-tag"><svg class="lemon-icon lemon-icon--16" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg> ههيا</span>
+            <span class="area-tag soon"><svg class="lemon-icon lemon-icon--16" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clock-outline"/></svg> الزقازيق — قريبًا</span>
           </div>
         </div>
 
-        <div class="card install-box hidden" id="pwaInstall">
-          <button type="button" class="btn btn-dark btn-block hidden" id="installBtn">ثبّت التطبيق على هاتفك</button>
+        <div class="card install-box hidden" id="pwaInstall" data-custom-id="sec-install" data-cz-label="تثبيت التطبيق" data-cz-icon="download">
+          <button type="button" class="btn btn-dark btn-block hidden" id="installBtn"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-download-outline"/></svg><span>ثبّت التطبيق على هاتفك</span></button>
           <p class="install-hint hidden" id="iosHint">من قائمة المشاركة اختر «أضف إلى الشاشة الرئيسية»</p>
         </div>
       </section>
@@ -472,37 +541,37 @@
       <!-- ============ استمارة طلب المشوار ============ -->
       <section class="view" id="view-ride">
         <div class="card">
-          <h2 class="sec">اطلب مشوار توكتوك</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg> اطلب مشوار توكتوك</h2>
           <p class="sub">املأ البيانات وهنجهّز لك نص الطلب جاهز للصق في مجموعة السائقين.</p>
           <form id="rideForm" novalidate>
             <div class="field">
               <label class="lbl" for="rFrom">من (نقطة الانطلاق)</label>
               <div class="map-row">
-                <input type="text" id="rFrom" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
-                <button type="button" class="btn-map" data-map-target="rFrom" data-map-title="حدد نقطة الانطلاق على الخريطة"><svg class="ic" width="18" height="18" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> حدد من الخريطة</button>
+                <input type="text" id="rFrom" required aria-describedby="errFrom" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
+                <button type="button" class="btn-map" data-map-target="rFrom" data-map-title="حدد نقطة الانطلاق على الخريطة"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg><span>حدد من الخريطة</span></button>
               </div>
               <div class="map-link hidden" id="linkRFrom"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
-              <div class="err" id="errFrom">من فضلك اكتب نقطة الانطلاق.</div>
+              <div class="err" role="alert" id="errFrom">من فضلك اكتب نقطة الانطلاق.</div>
             </div>
             <div class="field">
               <label class="lbl" for="rTo">إلى (الوجهة)</label>
               <div class="map-row">
-                <input type="text" id="rTo" placeholder="مثال: ههيا — محطة القطر" autocomplete="off" />
-                <button type="button" class="btn-map" data-map-target="rTo" data-map-title="حدد الوجهة على الخريطة"><svg class="ic" width="18" height="18" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> حدد من الخريطة</button>
+                <input type="text" id="rTo" required aria-describedby="errTo" placeholder="مثال: ههيا — محطة القطر" autocomplete="off" />
+                <button type="button" class="btn-map" data-map-target="rTo" data-map-title="حدد الوجهة على الخريطة"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg><span>حدد من الخريطة</span></button>
               </div>
               <div class="map-link hidden" id="linkRTo"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
-              <div class="err" id="errTo">من فضلك اكتب الوجهة.</div>
+              <div class="err" role="alert" id="errTo">من فضلك اكتب الوجهة.</div>
             </div>
             <div class="field">
               <label class="lbl" for="rName">الاسم</label>
-              <input type="text" id="rName" placeholder="اسمك" autocomplete="name" />
-              <div class="err" id="errName">من فضلك اكتب اسمك.</div>
+              <input type="text" id="rName" required aria-describedby="errName" placeholder="اسمك" autocomplete="name" />
+              <div class="err" role="alert" id="errName">من فضلك اكتب اسمك.</div>
             </div>
             <div class="field" id="ridePhoneField">
               <label class="lbl" for="rPhone">رقم التليفون</label>
-              <input type="tel" id="rPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
-              <div class="hint">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — السائق هيتواصل معاك عليه.</div>
-              <div class="err" id="errPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
+              <input type="tel" id="rPhone" required aria-describedby="hintRPhone errPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
+              <div class="hint" id="hintRPhone">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — السائق هيتواصل معاك عليه.</div>
+              <div class="err" role="alert" id="errPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
             </div>
             <div class="field">
               <span class="lbl" id="lblPass">عدد الركاب</span>
@@ -521,14 +590,14 @@
             </div>
             <div class="field hidden" id="laterField">
               <label class="lbl" for="rTime">الساعة كام؟</label>
-              <input type="time" id="rTime" />
-              <div class="err" id="errTime">من فضلك اختر الوقت.</div>
+              <input type="time" id="rTime" aria-describedby="errTime" />
+              <div class="err" role="alert" id="errTime">من فضلك اختر الوقت.</div>
             </div>
             <div class="field">
               <label class="lbl" for="rNotes">ملاحظات (اختياري)</label>
               <textarea id="rNotes" placeholder="أي تفاصيل تساعد السائق، زي علامة مميزة للمكان"></textarea>
             </div>
-            <button type="submit" class="btn btn-lemon btn-block">اطلب مشوار</button>
+            <button type="submit" class="btn btn-lemon btn-block"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg><span>اطلب مشوار</span></button>
           </form>
         </div>
       </section>
@@ -536,15 +605,15 @@
       <!-- ============ تأكيد الطلب ============ -->
       <section class="view" id="view-confirm">
         <div class="card">
-          <h2 class="sec">طلبك جاهز ✅</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-check-outline"/></svg> طلبك جاهز</h2>
           <p class="sub">ده ملخص مشوارك:</p>
           <div class="summary-box"><dl id="rideSummary"></dl></div>
 
           <h3 class="subh">نص الطلب الجاهز للصق</h3>
           <div class="paste-box" id="ridePasteText"></div>
           <div class="stack">
-            <button type="button" class="btn btn-lemon btn-block" id="copyRideBtn">انسخ الطلب</button>
-            <div class="copied-msg" id="copiedMsg">اتنسخ ✅ الصقه دلوقتي في مجموعة السائقين.</div>
+            <button type="button" class="btn btn-lemon btn-block" id="copyRideBtn"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clipboard-outline"/></svg><span>انسخ الطلب</span></button>
+            <div class="copied-msg" id="copiedMsg" role="status"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-check-outline"/></svg> <span id="copiedText">اتنسخ — الصقه دلوقتي في مجموعة السائقين.</span></div>
             <div id="groupArea"></div>
           </div>
 
@@ -554,8 +623,8 @@
           </div>
 
           <div class="stack">
-            <button type="button" class="btn btn-outline btn-block" data-nav="orders">شوف طلباتي</button>
-            <button type="button" class="btn btn-outline btn-block" data-nav="ride">اطلب مشوار تاني</button>
+            <button type="button" class="btn btn-outline btn-block" data-nav="orders"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clipboard-outline"/></svg><span>شوف طلباتي</span></button>
+            <button type="button" class="btn btn-outline btn-block" data-nav="ride"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg><span>اطلب مشوار تاني</span></button>
           </div>
         </div>
       </section>
@@ -563,29 +632,29 @@
       <!-- ============ طلباتي ============ -->
       <section class="view" id="view-orders">
         <div class="card">
-          <h2 class="sec">طلباتي</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-clipboard-outline"/></svg> طلباتي</h2>
           <p class="sub">طلبات الجلسة الحالية فقط — بتختفي لما تقفل الصفحة.</p>
           <div id="ordersList"></div>
-          <button type="button" class="btn btn-lemon btn-block" data-nav="ride">اطلب مشوار جديد</button>
+          <button type="button" class="btn btn-lemon btn-block" data-nav="ride"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-tuktuk-outline"/></svg><span>اطلب مشوار جديد</span></button>
         </div>
       </section>
 
       <!-- ============ تسجيل سائق ============ -->
       <section class="view" id="view-driver">
         <div class="card">
-          <h2 class="sec">سجّل كسائق توكتوك</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-user-outline"/></svg> سجّل كسائق توكتوك</h2>
           <p class="sub">سجّل بياناتك وهنضيفك لمجموعة «سائقي ليمون مشوار» على واتساب عشان توصلك المشاوير أول ما تتطلب.</p>
           <form id="driverForm" novalidate>
             <div class="field">
               <label class="lbl" for="dName">الاسم</label>
-              <input type="text" id="dName" placeholder="اسمك بالكامل" autocomplete="name" />
-              <div class="err" id="errDName">من فضلك اكتب اسمك.</div>
+              <input type="text" id="dName" required aria-describedby="errDName" placeholder="اسمك بالكامل" autocomplete="name" />
+              <div class="err" role="alert" id="errDName">من فضلك اكتب اسمك.</div>
             </div>
             <div class="field" id="driverPhoneField">
               <label class="lbl" for="dPhone">رقم التليفون (واتساب)</label>
-              <input type="tel" id="dPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
-              <div class="hint">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — هنضيف الرقم ده لمجموعة السائقين.</div>
-              <div class="err" id="errDPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
+              <input type="tel" id="dPhone" required aria-describedby="hintDPhone errDPhone" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel" />
+              <div class="hint" id="hintDPhone">رقم موبايل مصري من 11 رقم ويبدأ بـ 01 — هنضيف الرقم ده لمجموعة السائقين.</div>
+              <div class="err" role="alert" id="errDPhone">رقم التليفون غير صحيح: لازم يبدأ بـ 01 ويتكوّن من 11 رقم بالظبط.</div>
             </div>
             <div class="field">
               <label class="lbl" for="dArea">المنطقة</label>
@@ -599,7 +668,7 @@
               <label class="lbl" for="dLoc">مكان تواجدك / منطقتك (اختياري)</label>
               <div class="map-row">
                 <input type="text" id="dLoc" placeholder="مثال: صبيح — عند المسجد الكبير" autocomplete="off" />
-                <button type="button" class="btn-map" data-map-target="dLoc" data-map-title="حدد مكان تواجدك على الخريطة"><svg class="ic" width="18" height="18" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> حدد من الخريطة</button>
+                <button type="button" class="btn-map" data-map-target="dLoc" data-map-title="حدد مكان تواجدك على الخريطة"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg><span>حدد من الخريطة</span></button>
               </div>
               <div class="map-link hidden" id="linkDLoc"><a href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a></div>
               <div class="hint">حدد مكانك على الخريطة عشان المشاوير القريبة منك توصلك أسرع.</div>
@@ -621,14 +690,14 @@
             </div>
             <div class="field hidden" id="availTimesField">
               <label class="lbl" for="dTimes">الأوقات المتاح فيها</label>
-              <input type="text" id="dTimes" placeholder="مثال: من ٨ صباحًا لـ ١٠ بالليل" autocomplete="off" />
-              <div class="err" id="errDTimes">من فضلك اكتب الأوقات المتاح فيها.</div>
+              <input type="text" id="dTimes" required aria-describedby="errDTimes" placeholder="مثال: من ٨ صباحًا لـ ١٠ بالليل" autocomplete="off" />
+              <div class="err" role="alert" id="errDTimes">من فضلك اكتب الأوقات المتاح فيها.</div>
             </div>
             <div class="field">
               <label class="lbl" for="dNotes">ملاحظات (اختياري)</label>
               <textarea id="dNotes" placeholder="أي حاجة تحب نعرفها"></textarea>
             </div>
-            <button type="submit" class="btn btn-lemon btn-block">سجّل كسائق</button>
+            <button type="submit" class="btn btn-lemon btn-block"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-user-outline"/></svg><span>سجّل كسائق</span></button>
           </form>
         </div>
       </section>
@@ -636,15 +705,15 @@
       <!-- ============ تأكيد تسجيل السائق ============ -->
       <section class="view" id="view-driver-confirm">
         <div class="card">
-          <h2 class="sec">تمام، خطوة أخيرة ✅</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-check-outline"/></svg> تمام، خطوة أخيرة</h2>
           <div class="note-box" style="margin-top:0">
             ابعت طلبك على واتساب، وهنضيفك لمجموعة السائقين.
           </div>
           <p class="sub" style="margin-top:14px">دوس الزرار اللي تحت وهيفتح واتساب برسالة جاهزة فيها بياناتك — ابعتها زي ما هي.</p>
           <div class="summary-box"><dl id="driverSummary"></dl></div>
           <div class="stack">
-            <a class="btn btn-lemon btn-block" id="driverWaBtn" href="#" target="_blank" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> ابعت طلبك على واتساب</a>
-            <button type="button" class="btn btn-outline btn-block" data-nav="home">رجوع للرئيسية</button>
+            <a class="btn btn-lemon btn-block" id="driverWaBtn" href="#" target="_blank" rel="noopener noreferrer"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-whatsapp-outline"/></svg><span>ابعت طلبك على واتساب</span></a>
+            <button type="button" class="btn btn-outline btn-block" data-nav="home"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-home-outline"/></svg><span>رجوع للرئيسية</span></button>
           </div>
         </div>
       </section>
@@ -652,7 +721,7 @@
       <!-- ============ الإدارة ============ -->
       <section class="view" id="view-admin">
         <div class="card">
-          <h2 class="sec">إدارة ليمون مشوار</h2>
+          <h2 class="sec"><svg class="lemon-icon lemon-icon--24" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-dashboard-outline"/></svg> إدارة ليمون مشوار</h2>
           <div class="admin-note">
             ملحوظة مهمة: السجل الدائم هو واتساب ومجموعة السائقين — الصفحة دي بتعرض
             طلبات وتسجيلات جلسة المتصفح الحالية فقط، وكل حاجة فيها بتختفي لما تقفل الصفحة.
@@ -660,18 +729,18 @@
 
           <!-- إعداد الرقم السري لأول مرة -->
           <div id="adminSetup" class="hidden" style="margin-top:18px">
-            <p class="sub">أول مرة هنا: اختر رقمًا سريًا (PIN) للإدارة. الرقم ده بيتحفظ في المتصفح ده بس.</p>
+            <p class="sub">أول مرة هنا: اختر رقمًا سريًا (PIN) للإدارة من ٤ أرقام على الأقل. الرقم ده لجلسة المتصفح الحالية بس، وبيختفي لما تقفل الصفحة.</p>
             <form id="pinSetupForm" novalidate>
               <div class="field">
                 <label class="lbl" for="pinNew">الرقم السري الجديد</label>
-                <input type="tel" id="pinNew" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="٤ أرقام على الأقل" autocomplete="off" />
+                <input type="password" id="pinNew" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="٤ أرقام على الأقل" autocomplete="new-password" required aria-describedby="errPinSetup" />
               </div>
               <div class="field">
                 <label class="lbl" for="pinConfirm">أكّد الرقم السري</label>
-                <input type="tel" id="pinConfirm" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="off" />
-                <div class="err" id="errPinSetup">الرقم السري لازم يكون ٤ أرقام على الأقل، والتأكيد لازم يطابق الرقم.</div>
+                <input type="password" id="pinConfirm" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="new-password" required aria-describedby="errPinSetup" />
+                <div class="err" role="alert" id="errPinSetup">الرقم السري لازم يكون ٤ أرقام على الأقل، والتأكيد لازم يطابق الرقم.</div>
               </div>
-              <button type="submit" class="btn btn-lemon btn-block">حفظ الرقم السري ودخول</button>
+              <button type="submit" class="btn btn-lemon btn-block"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-lock-outline"/></svg><span>حفظ الرقم السري ودخول</span></button>
             </form>
           </div>
 
@@ -681,10 +750,10 @@
             <form id="pinForm" novalidate>
               <div class="field">
                 <label class="lbl" for="pinEnter">الرقم السري</label>
-                <input type="tel" id="pinEnter" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="off" />
-                <div class="err" id="errPin">الرقم السري غير صحيح — حاول تاني.</div>
+                <input type="password" id="pinEnter" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="current-password" required aria-describedby="errPin" />
+                <div class="err" role="alert" id="errPin">الرقم السري غير صحيح — حاول تاني.</div>
               </div>
-              <button type="submit" class="btn btn-lemon btn-block">دخول</button>
+              <button type="submit" class="btn btn-lemon btn-block"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-lock-outline"/></svg><span>دخول</span></button>
             </form>
           </div>
 
@@ -702,7 +771,7 @@
             <div class="tbl-wrap" id="adminDrivers"></div>
 
             <div class="stack">
-              <button type="button" class="btn btn-outline btn-block" id="adminLogout">قفل الإدارة</button>
+              <button type="button" class="btn btn-outline btn-block" id="adminLogout"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-logout-outline"/></svg><span>قفل الإدارة</span></button>
             </div>
           </div>
         </div>
@@ -715,22 +784,23 @@
     </div>
 
     <!-- ============ نافذة الخريطة ============ -->
-    <div class="map-modal hidden" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="map-modal hidden" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle" aria-describedby="mapMsg">
       <div class="map-modal-card">
         <div class="map-modal-head">
           <h3 id="mapModalTitle">حدد الموقع على الخريطة</h3>
-          <button type="button" class="map-close" id="mapCloseBtn" aria-label="إغلاق الخريطة">✕</button>
+          <button type="button" class="map-close" id="mapCloseBtn" aria-label="إغلاق الخريطة"><svg class="lemon-icon lemon-icon--20" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-x-outline"/></svg></button>
         </div>
         <div id="mapContainer" dir="ltr"></div>
-        <p class="map-msg" id="mapMsg">اسحب الدبوس أو دوس على أي نقطة في الخريطة عشان تنقله ليها.</p>
+        <p class="map-msg" id="mapMsg" aria-live="polite">اسحب الدبوس أو دوس على أي نقطة في الخريطة عشان تنقله ليها.</p>
         <div class="map-actions">
-          <button type="button" class="btn btn-dark" id="mapLocateBtn"><svg class="ic" width="18" height="18" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> مكاني الحالي</button>
-          <button type="button" class="btn btn-lemon" id="mapConfirmBtn">تأكيد الموقع</button>
-          <button type="button" class="btn btn-outline" id="mapCancelBtn">إلغاء</button>
+          <button type="button" class="btn btn-dark" id="mapLocateBtn" disabled><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-outline"/></svg><span>مكاني الحالي</span></button>
+          <button type="button" class="btn btn-lemon" id="mapConfirmBtn" disabled><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-check-outline"/></svg><span>تأكيد الموقع</span></button>
+          <button type="button" class="btn btn-outline" id="mapCancelBtn"><svg class="lemon-icon lemon-icon--18" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/lemon-2027-icons/sprite.svg#lemon-x-outline"/></svg><span>إلغاء</span></button>
         </div>
       </div>
     </div>
 
+    <script src="assets/lemon-2027-icons/lemon-icons.js"></script>
     <script>
       // ============================================================
       // رابط مجموعة واتساب «سائقي ليمون مشوار»:
@@ -751,8 +821,28 @@
 
       function $(id) { return document.getElementById(id); }
 
+      // أيقونة من مكتبة LEMON 2027 المركزية (SVG حقيقية — لا Emoji ولا PNG)
+      function ic(name, size) {
+        if (window.LemonIcons) return window.LemonIcons.icon(name, { size: size || 18, sprite: "assets/lemon-2027-icons/sprite.svg" });
+        return '<svg class="lemon-icon" width="' + (size || 18) + '" height="' + (size || 18) + '" aria-hidden="true"><use href="assets/lemon-2027-icons/sprite.svg#lemon-' + name + '-outline"/></svg>';
+      }
+
+      // تحويل الأرقام العربية (٠١٢…) والمشرقية (۰۱۲…) لإنجليزية
+      function normalizeDigits(v) {
+        return String(v || "")
+          .replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+          .replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); });
+      }
+      // قبول المسافات/الشرطات وبادئة +20 أو 0020 وتوحيد الرقم لصيغة 01xxxxxxxxx
+      function normalizePhone(v) {
+        var d = normalizeDigits(v).replace(/[\s\-()]/g, "");
+        if (d.indexOf("+20") === 0) d = "0" + d.slice(3);
+        else if (d.indexOf("0020") === 0) d = "0" + d.slice(4);
+        else if (/^201[0-9]{9}$/.test(d)) d = "0" + d.slice(2);
+        return d;
+      }
       function validEgyptPhone(v) {
-        return /^01[0-9]{9}$/.test(String(v || "").trim());
+        return /^01[0-9]{9}$/.test(normalizePhone(v));
       }
 
       function fmtTime(d) {
@@ -771,18 +861,25 @@
       /* ---------- التنقل ---------- */
       var VIEWS = ["home", "ride", "confirm", "orders", "driver", "driver-confirm", "admin"];
       var currentView = null;
-      function show(view) {
+      function show(view, focusHeading) {
         currentView = view;
         VIEWS.forEach(function (v) {
           $("view-" + v).classList.toggle("show", v === view);
         });
         var navKey = view === "confirm" ? "ride" : (view === "driver-confirm" ? "driver" : view);
         document.querySelectorAll("nav.mainnav button").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-nav") === navKey);
+          var on = b.getAttribute("data-nav") === navKey;
+          b.classList.toggle("active", on);
+          if (on) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
         });
         if (view === "orders") renderOrders();
         if (view === "admin") renderAdminGate();
         window.scrollTo(0, 0);
+        if (focusHeading) {
+          var h = $("view-" + view).querySelector("h1, h2");
+          if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+        }
       }
       function go(view) {
         var target = "#" + view;
@@ -805,7 +902,11 @@
         routeFromHash();
       }
       document.querySelectorAll("[data-nav]").forEach(function (el) {
-        el.addEventListener("click", function () { go(el.getAttribute("data-nav")); });
+        el.addEventListener("click", function () {
+          var v = el.getAttribute("data-nav");
+          go(v);
+          setTimeout(function () { if (currentView === v) show(v, true); }, 0);
+        });
       });
       window.addEventListener("hashchange", routeFromHash);
 
@@ -819,8 +920,18 @@
 
       function setErr(inputId, errId, fieldId, bad) {
         $(errId).classList.toggle("show", bad);
-        if (fieldId) $(fieldId).classList.toggle("invalid", bad);
+        var input = $(inputId);
+        if (input) {
+          if (bad) input.setAttribute("aria-invalid", "true");
+          else input.removeAttribute("aria-invalid");
+          var field = fieldId ? $(fieldId) : input.closest(".field");
+          if (field) field.classList.toggle("invalid", bad);
+        }
         return !bad;
+      }
+      function focusFirstInvalid(formId) {
+        var el = $(formId).querySelector('[aria-invalid="true"]');
+        if (el) el.focus();
       }
 
       $("rideForm").addEventListener("submit", function (e) {
@@ -828,7 +939,7 @@
         var from = $("rFrom").value.trim();
         var to = $("rTo").value.trim();
         var name = $("rName").value.trim();
-        var phone = $("rPhone").value.trim();
+        var phone = normalizePhone($("rPhone").value); $("rPhone").value = phone;
         var pass = document.querySelector('input[name="rPass"]:checked').value;
         var whenSel = document.querySelector('input[name="rWhen"]:checked').value;
         var notes = $("rNotes").value.trim();
@@ -845,7 +956,7 @@
           ok = setErr("rTime", "errTime", null, !t) && ok;
           if (t) whenText = "لاحقًا — الساعة " + fmtTimeInput(t);
         }
-        if (!ok) return;
+        if (!ok) { focusFirstInvalid("rideForm"); return; }
 
         var ride = {
           from: from, to: to, name: name, phone: phone,
@@ -874,8 +985,8 @@
           " — الاسم: " + ride.name + " — التليفون: " + ride.phone +
           " — الركاب: " + ride.pass + " — الوقت: " + ride.when;
         if (ride.notes) txt += " — ملاحظات: " + ride.notes;
-        if (ride.fromCoords) txt += "\n📍 نقطة الانطلاق على الخريطة: https://maps.google.com/?q=" + ride.fromCoords.lat + "," + ride.fromCoords.lng;
-        if (ride.toCoords) txt += "\n📍 الوجهة على الخريطة: https://maps.google.com/?q=" + ride.toCoords.lat + "," + ride.toCoords.lng;
+        if (ride.fromCoords) txt += "\nنقطة الانطلاق على الخريطة: https://maps.google.com/?q=" + ride.fromCoords.lat + "," + ride.fromCoords.lng;
+        if (ride.toCoords) txt += "\nالوجهة على الخريطة: https://maps.google.com/?q=" + ride.toCoords.lat + "," + ride.toCoords.lng;
         $("ridePasteText").textContent = txt;
         $("copiedMsg").classList.remove("show");
 
@@ -886,14 +997,14 @@
           var a = document.createElement("a");
           a.className = "btn btn-lemon btn-block";
           a.href = DRIVERS_GROUP_LINK;
-          a.target = "_blank"; a.rel = "noopener";
-          a.textContent = "انضم لمجموعة سائقي ليمون مشوار";
+          a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.innerHTML = ic("whatsapp", 20) + "<span>انضم لمجموعة سائقي ليمون مشوار</span>";
           ga.appendChild(a);
         } else {
           ga.innerHTML = '<div class="group-missing">رابط المجموعة لسه ما اتضافش — هيتضاف قريب</div>';
         }
 
-        show("confirm");
+        show("confirm", true);
       });
 
       function escapeHtml(s) {
@@ -905,10 +1016,19 @@
       /* ---------- نسخ الطلب ---------- */
       $("copyRideBtn").addEventListener("click", function () {
         var text = $("ridePasteText").textContent;
-        function done() { $("copiedMsg").classList.add("show"); }
+        function done(okCopy) {
+          var m = $("copiedMsg");
+          $("copiedText").textContent = okCopy
+            ? "اتنسخ — الصقه دلوقتي في مجموعة السائقين."
+            : "النسخ التلقائي ما اشتغلش — حدّد نص الطلب اللي فوق وانسخه يدويًا.";
+          m.classList.add("show");
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-        } else { fallbackCopy(text); done(); }
+          navigator.clipboard.writeText(text).then(
+            function () { done(true); },
+            function () { done(fallbackCopy(text)); }
+          );
+        } else { done(fallbackCopy(text)); }
       });
       function fallbackCopy(text) {
         var ta = document.createElement("textarea");
@@ -916,8 +1036,10 @@
         ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
+        var okCopy = false;
+        try { okCopy = document.execCommand("copy"); } catch (e) { okCopy = false; }
         document.body.removeChild(ta);
+        return okCopy;
       }
 
       /* ---------- طلباتي ---------- */
@@ -929,10 +1051,10 @@
         }
         box.innerHTML = sessionRides.slice().reverse().map(function (r) {
           return '<div class="order-item">' +
-            '<div class="route">من ' + escapeHtml(r.from) + " ← إلى " + escapeHtml(r.to) + "</div>" +
+            '<div class="route">من ' + escapeHtml(r.from) + " " + ic("arrow-left", 16) + " إلى " + escapeHtml(r.to) + "</div>" +
             '<div class="meta">الركاب: ' + escapeHtml(r.pass) + " · الوقت: " + escapeHtml(r.when) +
             " · اتطلب الساعة " + fmtTime(r.createdAt) + "</div>" +
-            '<span class="status">بانتظار سائق</span>' +
+            '<span class="status">' + ic("status-pending", 16) + "بانتظار سائق</span>" +
             "</div>";
         }).join("");
       }
@@ -948,7 +1070,7 @@
       $("driverForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = $("dName").value.trim();
-        var phone = $("dPhone").value.trim();
+        var phone = normalizePhone($("dPhone").value); $("dPhone").value = phone;
         var area = $("dArea").value;
         var lic = document.querySelector('input[name="dLic"]:checked').value;
         var availSel = document.querySelector('input[name="dAvail"]:checked').value;
@@ -963,7 +1085,7 @@
           ok = setErr("dTimes", "errDTimes", null, !times) && ok;
           availText = "متاح أوقات معينة: " + times;
         }
-        if (!ok) return;
+        if (!ok) { focusFirstInvalid("driverForm"); return; }
 
         var driver = {
           name: name, phone: phone, area: area, lic: lic,
@@ -992,12 +1114,12 @@
           "حالة الرخصة: " + driver.lic + "\n" +
           "التوفر: " + driver.avail +
           (driver.loc ? "\nمكان التواجد: " + driver.loc : "") +
-          (driver.locCoords ? "\n📍 مكان التواجد على الخريطة: https://maps.google.com/?q=" + driver.locCoords.lat + "," + driver.locCoords.lng : "") +
+          (driver.locCoords ? "\nمكان التواجد على الخريطة: https://maps.google.com/?q=" + driver.locCoords.lat + "," + driver.locCoords.lng : "") +
           (driver.notes ? "\nملاحظات: " + driver.notes : "") +
           "\nمن فضلكم ضيفوني لمجموعة سائقي ليمون مشوار.";
         $("driverWaBtn").href = "https://wa.me/" + PLATFORM_WHATSAPP + "?text=" + encodeURIComponent(msg);
 
-        show("driver-confirm");
+        show("driver-confirm", true);
       });
 
       /* ---------- الإدارة ---------- */
@@ -1012,7 +1134,7 @@
         $("cntRides").textContent = sessionRides.length;
         $("cntDrivers").textContent = sessionDrivers.length;
         $("adminRides").innerHTML = sessionRides.length ? sessionRides.slice().reverse().map(function (r) {
-          return '<div class="tbl-item"><b>' + escapeHtml(r.from) + " ← " + escapeHtml(r.to) + "</b><br>" +
+          return '<div class="tbl-item"><b>' + escapeHtml(r.from) + " " + ic("arrow-left", 16) + " " + escapeHtml(r.to) + "</b><br>" +
             escapeHtml(r.name) + " · " + escapeHtml(r.phone) + " · ركاب: " + escapeHtml(r.pass) +
             " · " + escapeHtml(r.when) + " · " + fmtTime(r.createdAt) + " · الحالة: بانتظار سائق</div>";
         }).join("") : '<div class="empty">لا توجد طلبات في الجلسة دي.</div>';
@@ -1026,20 +1148,21 @@
 
       $("pinSetupForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var p1 = $("pinNew").value.trim();
-        var p2 = $("pinConfirm").value.trim();
-        var bad = p1.length < 4 || p1 !== p2;
-        $("errPinSetup").classList.toggle("show", bad);
-        if (bad) return;
+        var p1 = normalizeDigits($("pinNew").value).trim();
+        var p2 = normalizeDigits($("pinConfirm").value).trim();
+        var bad = !/^[0-9]{4,}$/.test(p1) || p1 !== p2;
+        setErr("pinNew", "errPinSetup", null, bad);
+        setErr("pinConfirm", "errPinSetup", null, bad);
+        if (bad) { focusFirstInvalid("pinSetupForm"); return; }
         adminPin = p1;
         adminUnlocked = true;
         renderAdminGate();
       });
       $("pinForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var bad = $("pinEnter").value.trim() !== adminPin;
-        $("errPin").classList.toggle("show", bad);
-        if (bad) return;
+        var bad = normalizeDigits($("pinEnter").value).trim() !== adminPin;
+        setErr("pinEnter", "errPin", null, bad);
+        if (bad) { focusFirstInvalid("pinForm"); return; }
         adminUnlocked = true;
         $("pinEnter").value = "";
         renderAdminGate();
@@ -1110,20 +1233,29 @@
       function lemonPinIcon() {
         return L.divIcon({
           className: "lemon-pin",
-          html: '<svg width="36" height="44" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 42.5C18 42.5 3 26.6 3 16.2A15 15 0 1 1 33 16.2C33 26.6 18 42.5 18 42.5Z" fill="#C8F169" stroke="#153D32" stroke-width="2"/><circle cx="18" cy="16" r="6" fill="#153D32"/></svg>',
-          iconSize: [36, 44],
-          iconAnchor: [18, 42]
+          html: '<svg width="40" height="40" viewBox="0 0 24 24" style="color:#4D9B69" aria-hidden="true"><use href="assets/lemon-2027-icons/sprite.svg#lemon-location-filled"/></svg>',
+          iconSize: [40, 40],
+          iconAnchor: [20, 38]
         });
       }
 
-      function openMap(target, title) {
+      var mapOpener = null;
+      function setMapReady(ready) {
+        $("mapConfirmBtn").disabled = !ready;
+        $("mapLocateBtn").disabled = !ready;
+      }
+      function openMap(target, title, opener) {
         mapTarget = target;
+        mapOpener = opener || null;
+        setMapReady(false);
         $("mapModalTitle").textContent = title || "حدد الموقع على الخريطة";
         setMapMsg("جارٍ تحميل الخريطة…", false);
         $("mapModal").classList.remove("hidden");
         document.body.style.overflow = "hidden";
+        $("mapCloseBtn").focus();
         ensureLeaflet(function (ok) {
           if (!ok || typeof L === "undefined") {
+            setMapReady(false);
             setMapMsg("تعذّر تحميل الخريطة — تحقق من اتصال الإنترنت وحاول تاني، أو اكتب العنوان يدويًا.", true);
             return;
           }
@@ -1140,6 +1272,7 @@
             mapObj.setView([start.lat, start.lng], MAP_DEFAULT_ZOOM);
             mapMarker.setLatLng([start.lat, start.lng]);
           }
+          setMapReady(true);
           setMapMsg("اسحب الدبوس أو دوس على أي نقطة في الخريطة عشان تنقله ليها.", false);
           setTimeout(function () { if (mapObj) mapObj.invalidateSize(); }, 60);
         });
@@ -1149,11 +1282,12 @@
         $("mapModal").classList.add("hidden");
         document.body.style.overflow = "";
         mapTarget = null;
+        if (mapOpener) { mapOpener.focus(); mapOpener = null; }
       }
 
       document.querySelectorAll("[data-map-target]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          openMap(btn.getAttribute("data-map-target"), btn.getAttribute("data-map-title"));
+          openMap(btn.getAttribute("data-map-target"), btn.getAttribute("data-map-title"), btn);
         });
       });
       $("mapCloseBtn").addEventListener("click", closeMap);
@@ -1162,7 +1296,17 @@
         if (e.target === $("mapModal")) closeMap();
       });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !$("mapModal").classList.contains("hidden")) closeMap();
+        if ($("mapModal").classList.contains("hidden")) return;
+        if (e.key === "Escape") { closeMap(); return; }
+        if (e.key === "Tab") {
+          var focusables = Array.prototype.slice.call(
+            $("mapModal").querySelectorAll("button:not([disabled]), a[href], [tabindex]")
+          ).filter(function (el) { return el.offsetParent !== null; });
+          if (!focusables.length) return;
+          var first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
 
       $("mapLocateBtn").addEventListener("click", function () {
@@ -1184,8 +1328,13 @@
 
       $("mapConfirmBtn").addEventListener("click", function () {
         if (!mapTarget) { closeMap(); return; }
+        if (!mapObj || !mapMarker) {
+          // الخريطة ما اتحمّلتش — ما نحفظش إحداثيات افتراضية على إنها موقع المستخدم
+          setMapMsg("الخريطة لسه ما اتحمّلتش — استنى لحظة أو اقفل واكتب العنوان يدويًا.", true);
+          return;
+        }
         var target = mapTarget;
-        var latlng = (mapMarker && mapObj) ? mapMarker.getLatLng() : MAP_DEFAULT;
+        var latlng = mapMarker.getLatLng();
         var lat = fmtCoord(latlng.lat), lng = fmtCoord(latlng.lng);
         locationCoords[target] = { lat: lat, lng: lng };
         updateMapLink(target);
@@ -1215,6 +1364,7 @@
       setTimeout(routeDeepLink, 1000);
     </script>
 
+    <script src="assets/customize.js"></script>
     <script>
       /* ---------- PWA: تسجيل الـ Service Worker وزر التثبيت ---------- */
       if ("serviceWorker" in navigator) {

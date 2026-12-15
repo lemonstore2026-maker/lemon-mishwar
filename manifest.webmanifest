@@ -29,5 +29,6 @@
   "short_name": "ليمون مشوار",
   "start_url": "./index.html",
   "theme_color": "#153D32",
-  "id": "./index.html"
+  "id": "./index.html",
+  "description": "اطلب توكتوك في صبيح وههيا — طلبك يوصل لسائقي ليمون مشوار على واتساب، والأجرة بالاتفاق مع السائق."
 }
